@@ -48,19 +48,19 @@ const homeHighlights = [
   {
     title: "Advantage RERA",
     desc: "RERA improves transparency and accountability, and inspections support defect documentation and due diligence.",
-    image: "https://macj-abuyerschoice.com/wp-content/uploads/2019/01/07-540x378.jpg",
+    image: "/images/home_highlights/advantage-rera.png",
     link: "/rera",
   },
   {
     title: "Company Vision",
     desc: "To make property buying safer and more transparent across India through trained inspectors and consistent quality standards.",
-    image: "/images/home_highlights/istockphoto-1190949625-612x612 1.png",
+    image: "/images/home_highlights/company-vision.png",
     link: "/about",
   },
   {
     title: "NRI Property Care",
     desc: "We help NRIs monitor, maintain, and protect their properties in India with periodic inspection reports, so you stay informed no matter where you are.",
-    image: "/images/home_highlights/istockphoto-682015296-612x612 1.png",
+    image: "/images/home_highlights/nri-property-care.png",
     link: "/services/nri-property-care",
   },
 ];
