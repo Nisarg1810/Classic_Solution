@@ -49,6 +49,7 @@ const homeHighlights = [
     title: "Advantage RERA",
     desc: "RERA improves transparency and accountability, and inspections support defect documentation and due diligence.",
     image: "/images/home_highlights/advantage-rera.png",
+    imageClass: "object-contain p-3 bg-white transition-transform duration-500 group-hover:scale-105",
     link: "/rera",
   },
   {
@@ -61,6 +62,7 @@ const homeHighlights = [
     title: "NRI Property Care",
     desc: "We help NRIs monitor, maintain, and protect their properties in India with periodic inspection reports, so you stay informed no matter where you are.",
     image: "/images/home_highlights/nri-property-care.png",
+    imageClass: "object-cover scale-[1.06] transition-transform duration-500 group-hover:scale-110",
     link: "/services/nri-property-care",
   },
 ];
@@ -241,7 +243,7 @@ export default function Home() {
                     src={item.image}
                     alt={item.title}
                     fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className={item.imageClass || "object-cover transition-transform duration-500 group-hover:scale-105"}
                     sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 20vw"
                     unoptimized
                   />
