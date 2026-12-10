@@ -49,7 +49,8 @@ const homeHighlights = [
     title: "Advantage RERA",
     desc: "RERA improves transparency and accountability, and inspections support defect documentation and due diligence.",
     image: "/images/home_highlights/advantage-rera.png",
-    imageClass: "object-contain p-3 bg-white transition-transform duration-500 group-hover:scale-105",
+    wrapperClass: "bg-white p-4",
+    imageClass: "object-contain transition-transform duration-500 group-hover:scale-105",
     link: "/rera",
   },
   {
@@ -238,15 +239,17 @@ export default function Home() {
                 key={idx}
                 className="bg-white border border-brand-border/30 rounded-3xl overflow-hidden shadow-premium hover:shadow-premium-hover transition-all duration-300 group hover:-translate-y-1 flex flex-col"
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-brand-light">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    className={item.imageClass || "object-cover transition-transform duration-500 group-hover:scale-105"}
-                    sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 20vw"
-                    unoptimized
-                  />
+                <div className={`relative aspect-[4/3] overflow-hidden ${item.wrapperClass || "bg-brand-light"}`}>
+                  <div className="relative h-full w-full">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      className={item.imageClass || "object-cover transition-transform duration-500 group-hover:scale-105"}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 20vw"
+                      unoptimized
+                    />
+                  </div>
                 </div>
                 <div className="p-3 sm:p-4 flex flex-col flex-1 items-center text-center">
                   <h3 className="text-sm font-bold font-display text-primary mb-2 leading-snug">
