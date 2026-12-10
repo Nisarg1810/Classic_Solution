@@ -42,16 +42,10 @@ const navLinks = [
       { name: "Case Studies", href: "/case-studies" },
       { name: "RERA Updates", href: "/rera" },
       { name: "Gallery", href: "/gallery" },
+      { name: "FAQs", href: "/faqs" },
     ],
   },
-  {
-    name: "Our Clients",
-    href: "/our-clients",
-    dropdown: [
-      { name: "Testimonials", href: "/testimonials" },
-      { name: "Our Clients", href: "/our-clients" },
-    ],
-  },
+  { name: "Clients & Reviews", href: "/our-clients" },
   { name: "Contact", href: "/contact" },
 ];
 

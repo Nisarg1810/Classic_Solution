@@ -10,8 +10,8 @@ const quickLinks = [
   { label: "Case Studies", href: "/case-studies" },
   { label: "RERA Updates", href: "/rera" },
   { label: "Gallery", href: "/gallery" },
-  { label: "Our Clients – Testimonials", href: "/testimonials" },
-  { label: "Our Clients", href: "/our-clients" },
+  { label: "FAQs", href: "/faqs" },
+  { label: "Clients & Reviews", href: "/our-clients" },
   { label: "Contact", href: "/contact" },
 ];
 
