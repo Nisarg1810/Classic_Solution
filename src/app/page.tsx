@@ -16,6 +16,7 @@ import {
 import HeroSlider from "@/components/HeroSlider";
 import Testimonials from "@/components/Testimonials";
 import ClientLogos from "@/components/ClientLogos";
+import HomeInquirySection from "@/components/HomeInquirySection";
 import FeaturedVideos from "@/components/FeaturedVideos";
 import LatestUpdates from "@/components/LatestUpdates";
 
@@ -424,20 +425,8 @@ export default function Home() {
       {/* -- 10.5 CLIENT LOGOS -- */}
       <ClientLogos />
 
-      {/* -- 11. CTA SECTION -- */}
-      <section className="py-12 sm:py-16 bg-primary px-6 relative overflow-hidden">
-        <div className="mx-auto max-w-3xl text-center relative z-10 flex flex-col items-center gap-4">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display text-white leading-tight">
-            Book Your Property Health Inspection
-          </h2>
-          <Link
-            href="/contact"
-            className="mt-2 px-8 py-3.5 bg-secondary hover:bg-secondary-light text-white font-bold rounded-full shadow-md hover:shadow-lg transition-all duration-300 text-center text-xs uppercase tracking-wider"
-          >
-            Book Inspection
-          </Link>
-        </div>
-      </section>
+      {/* -- 11. INQUIRY SECTION -- */}
+      <HomeInquirySection />
 
     </div>
   );
