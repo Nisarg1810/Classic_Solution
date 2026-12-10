@@ -6,6 +6,20 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Phone, Mail } from "lucide-react";
 
+function TelephoneIcon({ className = "h-5.5 w-5.5" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M4.5 5.5C7.2 3.8 16.8 3.8 19.5 5.5C21 6.4 21.5 8.1 21 9.4C20.7 10.1 19.9 10.5 19.1 10.5H16.8C16 10.5 15.4 9.9 15.4 9.1V8C13.2 7.6 10.8 7.6 8.6 8V9.1C8.6 9.9 8 10.5 7.2 10.5H4.9C4.1 10.5 3.3 10.1 3 9.4C2.5 8.1 3 6.4 4.5 5.5Z" />
+      <path d="M7.5 11.5H16.5L19.2 16.6C19.8 17.8 18.9 19.2 17.5 19.2H6.5C5.1 19.2 4.2 17.8 4.8 16.6L7.5 11.5ZM12 13.5C10.9 13.5 10 14.4 10 15.5C10 16.6 10.9 17.5 12 17.5C13.1 17.5 14 16.6 14 15.5C14 14.4 13.1 13.5 12 13.5Z" />
+    </svg>
+  );
+}
+
 const slides = [
   {
     id: 1,
@@ -112,13 +126,13 @@ export default function HeroSlider() {
           </div>
         </a>
 
-        {/* Phone 2 */}
+        {/* Telephone */}
         <a href="tel:02812990030" className="flex items-center gap-4 group">
           <div className="h-10 w-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary shrink-0">
-            <Phone className="h-5.5 w-5.5 fill-current" />
+            <TelephoneIcon className="h-5.5 w-5.5" />
           </div>
           <div className="leading-tight">
-            <p className="text-xs text-brand-muted uppercase font-bold tracking-wider mb-0.5">Phone number:</p>
+            <p className="text-xs text-brand-muted uppercase font-bold tracking-wider mb-0.5">Telephone number:</p>
             <p className="text-base font-extrabold text-primary group-hover:text-secondary transition-colors">0281 2990030</p>
           </div>
         </a>
@@ -242,9 +256,9 @@ export default function HeroSlider() {
               </a>
 
               <a href="tel:02812990030" className="flex items-center gap-3 px-5 border-r border-white/25 hover:bg-white/5 transition-colors group shrink-0">
-                <Phone className="h-5.5 w-5.5 text-secondary shrink-0" fill="currentColor" />
+                <TelephoneIcon className="h-5.5 w-5.5 text-secondary shrink-0" />
                 <div className="leading-none text-left">
-                  <p className="text-xs text-white/70 font-semibold tracking-wide mb-1">Phone number:</p>
+                  <p className="text-xs text-white/70 font-semibold tracking-wide mb-1">Telephone number:</p>
                   <p className="text-base font-extrabold text-white tracking-tight group-hover:text-secondary transition-colors">0281 2990030</p>
                 </div>
               </a>
