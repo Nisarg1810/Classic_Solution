@@ -132,7 +132,7 @@ export default function HeroSlider() {
             <TelephoneIcon className="h-5.5 w-5.5" />
           </div>
           <div className="leading-tight">
-            <p className="text-xs text-brand-muted uppercase font-bold tracking-wider mb-0.5">Telephone number:</p>
+            <p className="text-xs text-brand-muted uppercase font-bold tracking-wider mb-0.5">Telephone no:</p>
             <p className="text-base font-extrabold text-primary group-hover:text-secondary transition-colors">0281 2990030</p>
           </div>
         </a>
@@ -258,7 +258,7 @@ export default function HeroSlider() {
               <a href="tel:02812990030" className="flex items-center gap-3 px-5 border-r border-white/25 hover:bg-white/5 transition-colors group shrink-0">
                 <TelephoneIcon className="h-5.5 w-5.5 text-secondary shrink-0" />
                 <div className="leading-none text-left">
-                  <p className="text-xs text-white/70 font-semibold tracking-wide mb-1">Telephone number:</p>
+                  <p className="text-xs text-white/70 font-semibold tracking-wide mb-1">Telephone no:</p>
                   <p className="text-base font-extrabold text-white tracking-tight group-hover:text-secondary transition-colors">0281 2990030</p>
                 </div>
               </a>
