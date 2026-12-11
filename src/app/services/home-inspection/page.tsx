@@ -30,7 +30,7 @@ export default function ServicesHomeInspection() {
 
       {/* Main Content Area */}
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 mt-10">
-        
+
 
 
         {/* Hero Banner Image */}
@@ -159,7 +159,7 @@ export default function ServicesHomeInspection() {
                   <CheckCircle className="h-5 w-5 text-secondary shrink-0 mt-0.5" />
                   <div>
                     <span className="font-semibold text-primary">Types: </span>
-                    Homes, Office, Retails, Schools, Warehouse, Shopping Mall, Retail, Factories, Residential projects, Bank, Bust stand, Building, Bungalow etc.
+                    Homes, Office, Retails, Schools, Warehouse, Shopping Mall, Retail, Factories, Residential projects, Bank, Bus stand, Building, Bungalow etc.
                   </div>
                 </li>
               </ul>
