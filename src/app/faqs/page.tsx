@@ -22,7 +22,7 @@ interface FAQCategory {
 const faqCategories: FAQCategory[] = [
   {
     id: "moisture-damp",
-    title: "Moisture / Damp / Leakage / Seepage Inspections",
+    title: "Moisture & Damp Inspections",
     icon: "droplets",
     items: [
       {
@@ -65,7 +65,7 @@ const faqCategories: FAQCategory[] = [
   },
   {
     id: "electrical",
-    title: "Electrical Inspections of a Home / Property",
+    title: "Electrical & Safety Inspections",
     icon: "zap",
     items: [
       {
@@ -231,7 +231,7 @@ const faqCategories: FAQCategory[] = [
   },
   {
     id: "nri-property-care",
-    title: "Complete Property Care for NRIs / CCCs",
+    title: "NRI / CCC Property Care",
     icon: "globe",
     items: [
       {
@@ -268,7 +268,7 @@ const faqCategories: FAQCategory[] = [
   },
   {
     id: "stakeholders-interior",
-    title: "Home Inspection: Win – Win for all the Stake Holders",
+    title: "Stakeholders & Renovation Inspection",
     icon: "users",
     items: [
       {
@@ -369,14 +369,14 @@ export default function FAQsPage() {
       />
 
       <section className="py-14 sm:py-20 bg-white px-6 sm:px-10 lg:px-16">
-        <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-12 items-start">
+        <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-12 items-start">
           {faqCategories.map((category) => (
             <div key={category.id} id={category.id} className="flex flex-col scroll-mt-28">
               {/* Category Header Row */}
-              <div className="flex items-center justify-between gap-4 pb-3.5 mb-4 border-b border-gray-200">
+              <div className="min-h-[48px] flex items-center justify-between gap-4 pb-3 mb-4 border-b border-gray-200">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <CategoryIcon icon={category.icon} />
-                  <h2 className="text-base sm:text-lg font-extrabold font-display text-primary leading-snug">
+                  <h2 className="text-base sm:text-lg font-extrabold font-display text-primary leading-tight">
                     {category.title}
                   </h2>
                 </div>
@@ -394,7 +394,7 @@ export default function FAQsPage() {
                   return (
                     <div
                       key={itemKey}
-                      className={`border rounded-lg overflow-hidden transition-colors duration-200 ${
+                      className={`border rounded-xl overflow-hidden transition-colors duration-200 ${
                         isOpen
                           ? "border-secondary/60 bg-white shadow-sm"
                           : "border-gray-200 bg-white hover:border-primary/40"
@@ -404,7 +404,7 @@ export default function FAQsPage() {
                         type="button"
                         onClick={() => toggleItem(itemKey)}
                         aria-expanded={isOpen}
-                        className="w-full flex items-center justify-between gap-4 px-4 py-3.5 text-left font-semibold text-primary text-xs sm:text-sm focus:outline-none"
+                        className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-primary text-xs sm:text-sm focus:outline-none"
                       >
                         <span className="leading-snug">{faq.question}</span>
                         <span className="shrink-0 text-primary">
