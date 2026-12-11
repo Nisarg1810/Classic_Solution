@@ -1,9 +1,8 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import Link from "next/link";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Minus, Search, HelpCircle } from "lucide-react";
+import { Plus, Minus, Droplets, Zap, Home, Globe, Users } from "lucide-react";
 import PageHero from "@/components/PageHero";
 
 interface FAQItem {
@@ -16,19 +15,15 @@ interface FAQItem {
 interface FAQCategory {
   id: string;
   title: string;
-  highlight: string;
-  shortLabel: string;
-  serviceHref: string;
+  icon: "droplets" | "zap" | "home" | "globe" | "users";
   items: FAQItem[];
 }
 
 const faqCategories: FAQCategory[] = [
   {
     id: "moisture-damp",
-    title: "Moisture / Damp / Leakage / Seepage Inspections with Solutions through",
-    highlight: "Thermal Imaging Technology",
-    shortLabel: "Moisture & Damp",
-    serviceHref: "/services/moisture-damp",
+    title: "Moisture / Damp / Leakage / Seepage Inspections",
+    icon: "droplets",
     items: [
       {
         question: "Can thermal imaging find a leakage without breaking walls?",
@@ -69,11 +64,64 @@ const faqCategories: FAQCategory[] = [
     ],
   },
   {
+    id: "electrical",
+    title: "Electrical Inspections of a Home / Property",
+    icon: "zap",
+    items: [
+      {
+        question: "What does an Electrical & Safety Inspection cover?",
+        paragraphs: [
+          "The inspection covers the agreed accessible electrical systems and components relevant to the property and customer requirement. The final scope should be confirmed at booking.",
+        ],
+      },
+      {
+        question: "Is this inspection only for homes?",
+        paragraphs: [
+          "No. Classic Solution can undertake electrical inspection across homes, apartments, villas, offices, commercial properties, hotels, institutions and other property types, subject to scope and access.",
+        ],
+      },
+      {
+        question: "Can Classic Solution inspect an older property?",
+        paragraphs: [
+          "Yes. Older properties can benefit from a structured review because wiring, components and electrical layouts may have aged, been repaired or altered over time.",
+        ],
+      },
+      {
+        question: "Should I arrange an inspection before or after renovation?",
+        paragraphs: [
+          "Both can be useful. A pre-renovation inspection can help establish existing electrical conditions; a post-work inspection can review accessible completed work within the agreed scope.",
+        ],
+      },
+      {
+        question: "Does thermal imaging detect every electrical problem?",
+        paragraphs: [
+          "No. Thermal imaging can help identify abnormal surface-temperature patterns in accessible components, but it does not replace electrical testing, physical inspection or professional judgement.",
+        ],
+      },
+      {
+        question: "Will the inspection certify that the property is completely safe?",
+        paragraphs: [
+          "No inspection can guarantee that a property will remain free from all future electrical faults or accidents. Classic Solution reports the conditions observed within the agreed scope and accessible areas at the time of inspection.",
+        ],
+      },
+      {
+        question: "What happens if problems are found?",
+        paragraphs: [
+          "The report identifies relevant observations and recommended next actions. Depending on the issue, corrective work or further specialist attention by a qualified electrician / electrical contractor may be appropriate.",
+        ],
+      },
+      {
+        question: "Can I see a sample report before booking?",
+        paragraphs: [
+          "Yes. A sample electrical inspection report should be available on this page so customers can understand the structure and level of documentation.",
+        ],
+      },
+    ],
+  },
+  {
     id: "home-inspection",
-    title: "Complete Home /",
-    highlight: "Property Inspection",
-    shortLabel: "Home Inspection",
-    serviceHref: "/services/home-inspection",
+    title: "Complete Home / Property Inspection",
+    icon: "home",
     items: [
       {
         question: "What does a professional home inspection cover?",
@@ -182,68 +230,9 @@ const faqCategories: FAQCategory[] = [
     ],
   },
   {
-    id: "electrical",
-    title: "Electrical Inspections of a",
-    highlight: "Home / Property",
-    shortLabel: "Electrical Inspection",
-    serviceHref: "/services/electrical",
-    items: [
-      {
-        question: "What does an Electrical & Safety Inspection cover?",
-        paragraphs: [
-          "The inspection covers the agreed accessible electrical systems and components relevant to the property and customer requirement. The final scope should be confirmed at booking.",
-        ],
-      },
-      {
-        question: "Is this inspection only for homes?",
-        paragraphs: [
-          "No. Classic Solution can undertake electrical inspection across homes, apartments, villas, offices, commercial properties, hotels, institutions and other property types, subject to scope and access.",
-        ],
-      },
-      {
-        question: "Can Classic Solution inspect an older property?",
-        paragraphs: [
-          "Yes. Older properties can benefit from a structured review because wiring, components and electrical layouts may have aged, been repaired or altered over time.",
-        ],
-      },
-      {
-        question: "Should I arrange an inspection before or after renovation?",
-        paragraphs: [
-          "Both can be useful. A pre-renovation inspection can help establish existing electrical conditions; a post-work inspection can review accessible completed work within the agreed scope.",
-        ],
-      },
-      {
-        question: "Does thermal imaging detect every electrical problem?",
-        paragraphs: [
-          "No. Thermal imaging can help identify abnormal surface-temperature patterns in accessible components, but it does not replace electrical testing, physical inspection or professional judgement.",
-        ],
-      },
-      {
-        question: "Will the inspection certify that the property is completely safe?",
-        paragraphs: [
-          "No inspection can guarantee that a property will remain free from all future electrical faults or accidents. Classic Solution reports the conditions observed within the agreed scope and accessible areas at the time of inspection.",
-        ],
-      },
-      {
-        question: "What happens if problems are found?",
-        paragraphs: [
-          "The report identifies relevant observations and recommended next actions. Depending on the issue, corrective work or further specialist attention by a qualified electrician / electrical contractor may be appropriate.",
-        ],
-      },
-      {
-        question: "Can I see a sample report before booking?",
-        paragraphs: [
-          "Yes. A sample electrical inspection report should be available on this page so customers can understand the structure and level of documentation.",
-        ],
-      },
-    ],
-  },
-  {
     id: "nri-property-care",
-    title: "Complete Property Care",
-    highlight: "for NRIs / CCCs",
-    shortLabel: "NRI / CCC Care",
-    serviceHref: "/services/nri-property-care",
+    title: "Complete Property Care for NRIs / CCCs",
+    icon: "globe",
     items: [
       {
         question: "Do I need to be there in-person to get started?",
@@ -279,10 +268,8 @@ const faqCategories: FAQCategory[] = [
   },
   {
     id: "stakeholders-interior",
-    title: "Home Inspection: Win – Win",
-    highlight: "for all the Stake Holders",
-    shortLabel: "Stakeholders & Renovation",
-    serviceHref: "/services/stakeholder-benefits",
+    title: "Home Inspection: Win – Win for all the Stake Holders",
+    icon: "users",
     items: [
       {
         question: "When is the best time to appoint Classic Solution for an interior or renovation project?",
@@ -348,228 +335,117 @@ const faqCategories: FAQCategory[] = [
   },
 ];
 
+function CategoryIcon({ icon }: { icon: FAQCategory["icon"] }) {
+  const cls = "h-5 w-5 text-primary shrink-0";
+  switch (icon) {
+    case "droplets":
+      return <Droplets className={cls} />;
+    case "zap":
+      return <Zap className={cls} />;
+    case "home":
+      return <Home className={cls} />;
+    case "globe":
+      return <Globe className={cls} />;
+    case "users":
+      return <Users className={cls} />;
+  }
+}
+
 export default function FAQsPage() {
-  const [activeCategory, setActiveCategory] = useState<string>("all");
-  const [searchQuery, setSearchQuery] = useState<string>("");
-  const [openKey, setOpenKey] = useState<string | null>("moisture-damp-0");
-
-  const totalCount = useMemo(
-    () => faqCategories.reduce((sum, cat) => sum + cat.items.length, 0),
-    []
-  );
-
-  const filteredCategories = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    return faqCategories
-      .filter((cat) => activeCategory === "all" || cat.id === activeCategory)
-      .map((cat) => {
-        if (!q) return cat;
-        const matchedItems = cat.items.filter(
-          (item) =>
-            item.question.toLowerCase().includes(q) ||
-            item.paragraphs.some((p) => p.toLowerCase().includes(q)) ||
-            (item.bullets && item.bullets.some((b) => b.toLowerCase().includes(q))) ||
-            (item.closing && item.closing.toLowerCase().includes(q))
-        );
-        return { ...cat, items: matchedItems };
-      })
-      .filter((cat) => cat.items.length > 0);
-  }, [activeCategory, searchQuery]);
+  const [openKey, setOpenKey] = useState<string | null>(null);
 
   const toggleItem = (key: string) => {
     setOpenKey((prev) => (prev === key ? null : key));
   };
 
   return (
-    <div className="relative w-full">
+    <div className="relative w-full bg-white">
       <PageHero
         badge="FAQs"
         title="Frequently Asked"
         titleHighlight="Questions"
-        subtitle="Find clear answers on Moisture & Damp Diagnostics, Complete Home Inspections, Electrical Safety Audits, NRI Property Care, and Renovation / Stakeholder Inspections."
+        subtitle="Find answers to common questions about home inspection, our services, reports and the inspection process."
         breadcrumbs={[{ label: "FAQs" }]}
       />
 
-      <section className="py-12 sm:py-16 bg-brand-light px-5 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-5xl flex flex-col gap-10">
-          {/* Search + Category Filter Bar */}
-          <div className="bg-white border border-brand-border/40 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col gap-5">
-            <div className="relative">
-              <Search className="h-4 w-4 text-brand-muted absolute left-4 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search questions or keywords (e.g. thermal imaging, report, resale, NRI, wiring)..."
-                className="w-full pl-11 pr-4 py-3 text-xs sm:text-sm rounded-xl border border-brand-border/60 bg-brand-light/40 text-primary placeholder:text-brand-muted focus:outline-none focus:border-secondary focus:bg-white transition-colors"
-              />
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => setActiveCategory("all")}
-                className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
-                  activeCategory === "all"
-                    ? "bg-primary text-white shadow-sm"
-                    : "bg-brand-light text-primary hover:bg-primary/10"
-                }`}
-              >
-                All Categories ({totalCount})
-              </button>
-              {faqCategories.map((cat) => (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => setActiveCategory(cat.id)}
-                  className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
-                    activeCategory === cat.id
-                      ? "bg-secondary text-white shadow-sm"
-                      : "bg-brand-light text-primary hover:bg-secondary/10"
-                  }`}
-                >
-                  {cat.shortLabel} ({cat.items.length})
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Categorized FAQ Accordions */}
-          {filteredCategories.length === 0 ? (
-            <div className="bg-white border border-brand-border/40 rounded-3xl p-10 text-center flex flex-col items-center gap-3">
-              <HelpCircle className="h-10 w-10 text-secondary" />
-              <h3 className="text-lg font-bold text-primary font-display">No matching questions found</h3>
-              <p className="text-xs sm:text-sm text-brand-muted max-w-md">
-                Try clearing your search or selecting another category, or contact our inspection team directly.
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setSearchQuery("");
-                  setActiveCategory("all");
-                }}
-                className="mt-1 px-6 py-2.5 bg-primary text-white text-xs font-bold rounded-full hover:bg-primary-light transition-colors"
-              >
-                Reset Filters
-              </button>
-            </div>
-          ) : (
-            <div className="flex flex-col gap-12">
-              {filteredCategories.map((category) => (
-                <div key={category.id} id={category.id} className="flex flex-col gap-5 scroll-mt-28">
-                  {/* Category Header Banner */}
-                  <div className="bg-primary rounded-2xl px-6 py-6 sm:px-8 sm:py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
-                    <div>
-                      <span className="inline-block text-[11px] font-bold uppercase tracking-widest text-white bg-secondary px-3 py-1 rounded-full mb-3">
-                        {category.items.length}{" "}
-                        {category.items.length === 1 ? "Question" : "Questions"}
-                      </span>
-                      <h2 className="text-xl sm:text-2xl font-extrabold font-display text-white leading-snug">
-                        {category.title}{" "}
-                        <span className="text-secondary">{category.highlight}</span>
-                      </h2>
-                    </div>
-                    <Link
-                      href={category.serviceHref}
-                      className="shrink-0 self-start sm:self-center px-5 py-2.5 border border-white/25 hover:border-secondary hover:bg-secondary text-white text-xs font-bold rounded-full transition-all uppercase tracking-wider"
-                    >
-                      View Service
-                    </Link>
-                  </div>
-
-                  {/* Accordion Items */}
-                  <div className="flex flex-col gap-3">
-                    {category.items.map((faq, idx) => {
-                      const itemKey = `${category.id}-${idx}`;
-                      const isOpen = openKey === itemKey;
-
-                      return (
-                        <div
-                          key={itemKey}
-                          className={`border rounded-2xl overflow-hidden transition-all duration-300 ${
-                            isOpen
-                              ? "border-secondary bg-white shadow-md"
-                              : "border-brand-border/60 bg-white hover:border-primary/40"
-                          }`}
-                        >
-                          <button
-                            type="button"
-                            onClick={() => toggleItem(itemKey)}
-                            aria-expanded={isOpen}
-                            className="w-full flex items-center justify-between gap-4 p-5 text-left font-bold text-primary text-sm sm:text-base focus:outline-none"
-                          >
-                            <span className="leading-snug">{faq.question}</span>
-                            <span
-                              className={`shrink-0 flex items-center justify-center h-8 w-8 rounded-full transition-colors duration-300 ${
-                                isOpen
-                                  ? "bg-secondary/10 text-secondary"
-                                  : "bg-primary/5 text-primary"
-                              }`}
-                            >
-                              {isOpen ? (
-                                <Minus className="h-4 w-4" />
-                              ) : (
-                                <Plus className="h-4 w-4" />
-                              )}
-                            </span>
-                          </button>
-
-                          <AnimatePresence initial={false}>
-                            {isOpen && (
-                              <motion.div
-                                initial={{ height: 0, opacity: 0 }}
-                                animate={{ height: "auto", opacity: 1 }}
-                                exit={{ height: 0, opacity: 0 }}
-                                transition={{ duration: 0.25, ease: "easeInOut" }}
-                              >
-                                <div className="px-5 pb-5 pt-4 border-t border-brand-border/20 text-xs sm:text-sm text-brand-text leading-relaxed flex flex-col gap-3">
-                                  {faq.paragraphs.map((p, pIdx) => (
-                                    <p key={pIdx}>{p}</p>
-                                  ))}
-                                  {faq.bullets && (
-                                    <ul className="list-disc pl-5 flex flex-col gap-1.5 text-brand-text">
-                                      {faq.bullets.map((b, bIdx) => (
-                                        <li key={bIdx}>{b}</li>
-                                      ))}
-                                    </ul>
-                                  )}
-                                  {faq.closing && <p>{faq.closing}</p>}
-                                </div>
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
-                        </div>
-                      );
-                    })}
-                  </div>
+      <section className="py-14 sm:py-20 bg-white px-6 sm:px-10 lg:px-16">
+        <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-12 items-start">
+          {faqCategories.map((category) => (
+            <div key={category.id} id={category.id} className="flex flex-col scroll-mt-28">
+              {/* Category Header Row */}
+              <div className="flex items-center justify-between gap-4 pb-3.5 mb-4 border-b border-gray-200">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <CategoryIcon icon={category.icon} />
+                  <h2 className="text-base sm:text-lg font-extrabold font-display text-primary leading-snug">
+                    {category.title}
+                  </h2>
                 </div>
-              ))}
-            </div>
-          )}
+                <span className="shrink-0 text-xs font-bold text-secondary whitespace-nowrap">
+                  {category.items.length} Questions
+                </span>
+              </div>
 
-          {/* Bottom CTA */}
-          <div className="bg-primary text-white p-8 sm:p-12 rounded-3xl shadow-premium text-center max-w-3xl w-full mx-auto">
-            <h3 className="text-xl sm:text-2xl font-bold font-display text-secondary mb-3">
-              Still Have Questions?
-            </h3>
-            <p className="text-xs sm:text-sm text-white/75 leading-relaxed font-light mb-6 max-w-xl mx-auto">
-              Our certified inspection engineers are happy to answer any specific questions about your property or facility.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/contact"
-                className="px-8 py-3.5 bg-secondary hover:bg-secondary-light text-white font-bold rounded-full shadow-md transition-all text-xs uppercase tracking-wider"
-              >
-                Contact Us
-              </Link>
-              <Link
-                href="/services"
-                className="px-8 py-3.5 border border-white/30 hover:border-white/60 text-white font-bold rounded-full transition-all text-xs uppercase tracking-wider"
-              >
-                Explore Services
-              </Link>
+              {/* Accordion Items */}
+              <div className="flex flex-col gap-2.5">
+                {category.items.map((faq, idx) => {
+                  const itemKey = `${category.id}-${idx}`;
+                  const isOpen = openKey === itemKey;
+
+                  return (
+                    <div
+                      key={itemKey}
+                      className={`border rounded-lg overflow-hidden transition-colors duration-200 ${
+                        isOpen
+                          ? "border-secondary/60 bg-white shadow-sm"
+                          : "border-gray-200 bg-white hover:border-primary/40"
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => toggleItem(itemKey)}
+                        aria-expanded={isOpen}
+                        className="w-full flex items-center justify-between gap-4 px-4 py-3.5 text-left font-semibold text-primary text-xs sm:text-sm focus:outline-none"
+                      >
+                        <span className="leading-snug">{faq.question}</span>
+                        <span className="shrink-0 text-primary">
+                          {isOpen ? (
+                            <Minus className="h-4 w-4 text-secondary" />
+                          ) : (
+                            <Plus className="h-4 w-4" />
+                          )}
+                        </span>
+                      </button>
+
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.22, ease: "easeInOut" }}
+                          >
+                            <div className="px-4 pb-4 pt-3 border-t border-gray-100 text-xs sm:text-sm text-brand-text leading-relaxed flex flex-col gap-2.5 bg-gray-50/50">
+                              {faq.paragraphs.map((p, pIdx) => (
+                                <p key={pIdx}>{p}</p>
+                              ))}
+                              {faq.bullets && (
+                                <ul className="list-disc pl-5 flex flex-col gap-1 text-brand-text">
+                                  {faq.bullets.map((b, bIdx) => (
+                                    <li key={bIdx}>{b}</li>
+                                  ))}
+                                </ul>
+                              )}
+                              {faq.closing && <p>{faq.closing}</p>}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          ))}
         </div>
       </section>
     </div>
