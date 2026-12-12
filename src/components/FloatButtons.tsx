@@ -36,7 +36,7 @@ export default function FloatButtons() {
   return (
     <>
       {/* Right side floating buttons */}
-      <div className="fixed bottom-3 right-3 sm:bottom-6 sm:right-6 z-50 flex flex-col gap-2.5 sm:gap-4 items-end max-w-[calc(100vw-24px)]">
+      <div className="fixed bottom-3 right-3 sm:bottom-6 sm:right-6 z-50 flex flex-col gap-2.5 sm:gap-4 items-end pointer-events-none">
         {/* Back to Top Button */}
         <AnimatePresence>
           {isVisible && (
@@ -47,7 +47,7 @@ export default function FloatButtons() {
               exit={{ scale: 0, opacity: 0 }}
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
-              className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-primary text-white shadow-lg hover:bg-primary-light border border-white/10 transition-colors"
+              className="pointer-events-auto flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-primary text-white shadow-lg hover:bg-primary-light border border-white/10 transition-colors"
               aria-label="Back to Top"
             >
               <ArrowUp className="h-4 w-4 sm:h-5 sm:w-5" />
@@ -65,7 +65,7 @@ export default function FloatButtons() {
           transition={{ delay: 0.5, type: "spring", stiffness: 260, damping: 20 }}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
-          className="flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg hover:shadow-xl transition-shadow"
+          className="pointer-events-auto flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg hover:shadow-xl transition-shadow"
           aria-label="Chat on WhatsApp"
         >
           <svg className="h-6 w-6 sm:h-8 sm:w-8 fill-current" viewBox="0 0 24 24">
@@ -74,24 +74,25 @@ export default function FloatButtons() {
         </motion.a>
 
         {/* Action Buttons Row: Sample Inspection Report + Inquire Now */}
-        <div className="flex flex-wrap items-center justify-end gap-2 sm:gap-2.5">
+        <div className="pointer-events-auto flex items-center justify-end gap-2 sm:gap-2.5">
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="flex items-center gap-1.5 sm:gap-2 bg-secondary hover:bg-secondary-light text-white font-bold px-3 py-2 sm:px-4 sm:py-3 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 border border-white/10"
+            className="flex items-center justify-center gap-1.5 sm:gap-2 bg-secondary hover:bg-secondary-light text-white font-bold px-3 py-2.5 sm:px-4 sm:py-3 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 border border-white/10 whitespace-nowrap"
             aria-label="Sample Inspection Report"
           >
             <ArrowDown className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
-            <span className="text-[11px] sm:text-xs tracking-wide whitespace-nowrap">Sample Inspection Report</span>
+            <span className="text-[11px] sm:text-xs tracking-wide sm:hidden">Sample Report</span>
+            <span className="hidden sm:inline text-xs tracking-wide">Sample Inspection Report</span>
           </button>
 
           <a
             href="/contact"
-            className="flex items-center gap-1.5 sm:gap-2 bg-secondary hover:bg-secondary-light text-white font-bold px-3 py-2 sm:px-4 sm:py-3 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 border border-white/10"
+            className="flex items-center justify-center gap-1.5 sm:gap-2 bg-secondary hover:bg-secondary-light text-white font-bold px-3 py-2.5 sm:px-4 sm:py-3 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 border border-white/10 whitespace-nowrap"
             aria-label="Inquire Now"
           >
             <Mail className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
-            <span className="text-[11px] sm:text-xs uppercase tracking-wider whitespace-nowrap">Inquire Now</span>
+            <span className="text-[11px] sm:text-xs uppercase tracking-wider">Inquire Now</span>
           </a>
         </div>
       </div>
