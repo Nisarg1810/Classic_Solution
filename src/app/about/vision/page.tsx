@@ -1,174 +1,128 @@
 "use client";
 
-import { Eye, Target, ShieldCheck, CheckCircle2, Zap, BarChart2, Globe, Award, Leaf, Building2 } from "lucide-react";
 import Link from "next/link";
+import { Eye, Zap, Sun, Activity, ArrowRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
 
-const visionGoals = [
+const keyServiceAreas = [
   {
-    icon: Award,
-    text: "Become the leading home and commercial property inspection company in India.",
+    icon: Activity,
+    title: "Energy Audit",
+    desc: "Identifying energy-saving opportunities, reducing energy consumption, and improving overall energy efficiency.",
+    href: "/services/energy-audit",
   },
   {
-    icon: Eye,
-    text: "Be recognized as the industry leader in thermal imaging and advanced non-destructive testing (NDT) inspections.",
+    icon: Sun,
+    title: "Solar Panel Inspection",
+    desc: "Inspecting solar PV systems to identify defects, hotspots, damaged modules, performance issues, and potential safety risks, helping maximize system efficiency and lifespan.",
+    href: "/services/energy-audit/solar",
   },
   {
     icon: Zap,
-    text: "Introduce AI-powered inspection and automated digital reporting for faster, more accurate results.",
+    title: "Electrical Utilities Inspection",
+    desc: "Assessing electrical infrastructure and utility systems to identify faults, safety hazards, deterioration, and maintenance requirements, ensuring reliable and safe operation.",
+    href: "/services/energy-audit/electrical",
   },
-  {
-    icon: Globe,
-    text: "Expand services across all major cities in India through trained and certified inspection professionals.",
-  },
-  {
-    icon: ShieldCheck,
-    text: "Promote preventive maintenance to reduce property failures, repair costs, and safety risks.",
-  },
-  {
-    icon: BarChart2,
-    text: "Invest continuously in advanced inspection equipment and international certifications.",
-  },
-  {
-    icon: CheckCircle2,
-    text: "Build long-term trust through honesty, professionalism, innovation, and customer satisfaction.",
-  },
-  {
-    icon: Leaf,
-    text: "Support sustainable and energy-efficient buildings by identifying hidden defects and energy losses.",
-  },
-  {
-    icon: Building2,
-    text: "Become the preferred inspection partner for homeowners, real estate developers, financial institutions, insurance companies, industries, and government organizations.",
-  },
-];
-
-const technologies = [
-  "Thermal Imaging",
-  "AI-Powered Inspection Systems",
-  "Drones",
-  "Ground Penetrating Radar (GPR)",
-  "Moisture Detection",
-  "Sewer Inspection Cameras",
-  "Digital Reporting",
-  "Predictive Analytics",
 ];
 
 export default function CompanyVisionPage() {
   return (
     <div className="relative w-full">
       <PageHero
-        title="Our Vision"
-        subtitle="At Classic Solution, our vision is to become India's most trusted and technologically advanced home and property inspection company, setting new standards for quality, safety, and innovation."
+        badge="Company Vision"
+        title="Our 2030"
+        titleHighlight="Vision"
+        subtitle="By 2030, Classic Solution aims to become a trusted and leading provider of comprehensive energy and infrastructure inspection services."
         breadcrumbs={[{ label: "About", href: "/about" }, { label: "Company Vision" }]}
       />
 
-      {/* -- VISION STATEMENT -- */}
-      <section className="py-14 sm:py-20 bg-brand-light px-6 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-5xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-            <div className="flex flex-col gap-5">
-              <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">Our Vision</span>
-              <h2 className="text-2xl sm:text-4xl font-extrabold font-display text-primary leading-tight">
-                Transforming Property Inspection Across India
-              </h2>
-              <p className="text-sm sm:text-base text-brand-text leading-relaxed font-light">
-                At Classic Solution, our vision is to become India's most trusted and technologically advanced home and property inspection company, setting new standards for quality, safety, and innovation in the inspection industry.
-              </p>
-              <p className="text-sm sm:text-base text-brand-muted leading-relaxed font-light">
-                We are committed to transforming the way properties are inspected by integrating cutting-edge technologies. Our long-term vision is to provide complete property health assessment services that help homeowners, businesses, builders, architects, banks, insurance companies, and real estate professionals make informed decisions with confidence.
-              </p>
-              <p className="text-sm sm:text-base text-brand-muted leading-relaxed font-light">
-                We aspire to build a nationwide network of certified inspectors who follow internationally recognised inspection standards while delivering transparent, accurate, and unbiased reports.
-              </p>
-            </div>
+      {/* -- VISION 2030 STATEMENT -- */}
+      <section className="py-12 sm:py-20 bg-brand-light px-4 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 items-center">
+          <div className="flex flex-col gap-5">
+            <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">
+              Company Vision
+            </span>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display text-primary leading-tight">
+              Leading Energy &amp; Infrastructure Inspection by 2030
+            </h2>
+            <p className="text-sm sm:text-base text-brand-text leading-relaxed font-light">
+              By 2030, our company aims to become a trusted and leading provider of comprehensive energy and infrastructure inspection services. Our vision is to help industries, businesses, and organizations improve energy efficiency, electrical safety, asset reliability, and sustainable energy performance through advanced technology and professional expertise.
+            </p>
+          </div>
 
-            <div className="bg-gradient-to-br from-primary to-primary-dark text-white p-8 rounded-3xl shadow-premium flex flex-col gap-6">
-              <div className="h-12 w-12 rounded-2xl bg-white/10 flex items-center justify-center">
-                <Eye className="h-6 w-6 text-secondary" />
-              </div>
-              <h3 className="text-xl font-bold font-display text-secondary">Our Vision Statement</h3>
-              <blockquote className="text-white/85 text-base sm:text-lg font-light leading-relaxed italic border-l-4 border-secondary pl-4">
-                "To make home inspections standard practice across India, promoting quality, durability, and safety in every home — and empowering every buyer with the truth."
-              </blockquote>
-              <p className="text-white/50 text-xs font-light">— Classic Solution Leadership</p>
-
-              {/* Technologies */}
-              <div className="border-t border-white/20 pt-5">
-                <p className="text-xs font-bold text-secondary uppercase tracking-widest mb-3">Technologies We Deploy</p>
-                <div className="flex flex-wrap gap-2">
-                  {technologies.map((tech, idx) => (
-                    <span
-                      key={idx}
-                      className="text-[10px] font-bold bg-white/10 text-white/80 px-3 py-1 rounded-full border border-white/15 tracking-wide"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
+          <div className="bg-gradient-to-br from-primary to-primary-dark text-white p-7 sm:p-9 rounded-3xl shadow-premium flex flex-col gap-5">
+            <div className="h-12 w-12 rounded-2xl bg-white/10 flex items-center justify-center">
+              <Eye className="h-6 w-6 text-secondary" />
             </div>
+            <h3 className="text-xl font-bold font-display text-secondary">
+              Our 2030 Vision
+            </h3>
+            <blockquote className="text-white/90 text-base sm:text-lg font-light leading-relaxed italic border-l-4 border-secondary pl-4">
+              &ldquo;To build a safer, more energy-efficient, and sustainable future through innovative inspection, auditing, and technology-driven solutions.&rdquo;
+            </blockquote>
+            <p className="text-white/60 text-xs font-light">— Classic Solution</p>
           </div>
         </div>
       </section>
 
-      {/* -- VISION GOALS -- */}
-      <section className="py-14 sm:py-20 bg-white px-6 sm:px-8 lg:px-12">
+      {/* -- OUR KEY SERVICE AREAS -- */}
+      <section className="py-12 sm:py-20 bg-white px-4 sm:px-8 lg:px-12 border-t border-brand-border/20">
         <div className="mx-auto max-w-5xl">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">Our Vision Goals</span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold font-display text-primary mt-2">
-              What We Are Working Towards
+          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+            <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">
+              Key Service Areas
+            </span>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display text-primary mt-2">
+              Our Key Service Areas Include
             </h2>
-            <p className="text-brand-muted mt-3 text-xs sm:text-sm leading-relaxed font-light">
-              Nine clear goals that define where Classic Solution is headed — and how we plan to reshape property inspection in India.
-            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {visionGoals.map((goal, idx) => (
-              <div
-                key={idx}
-                className="bg-brand-light border border-brand-border/30 rounded-3xl p-6 hover:border-secondary/40 hover:shadow-premium transition-all duration-300 flex gap-4 items-start"
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {keyServiceAreas.map((area) => (
+              <Link
+                key={area.title}
+                href={area.href}
+                className="bg-brand-light border border-brand-border/40 rounded-3xl p-6 sm:p-7 hover:border-secondary/50 hover:shadow-premium transition-all duration-300 flex flex-col gap-4 group"
               >
-                <div className="h-11 w-11 rounded-2xl bg-secondary/10 flex items-center justify-center shrink-0">
-                  <goal.icon className="h-5 w-5 text-secondary" />
+                <div className="h-12 w-12 rounded-2xl bg-secondary/10 text-secondary flex items-center justify-center group-hover:bg-secondary group-hover:text-white transition-colors">
+                  <area.icon className="h-6 w-6" />
                 </div>
-                <p className="text-sm text-brand-text leading-relaxed font-light mt-0.5">{goal.text}</p>
-              </div>
+                <h3 className="text-lg font-bold font-display text-primary group-hover:text-secondary transition-colors">
+                  {area.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-brand-text leading-relaxed font-light flex-1">
+                  {area.desc}
+                </p>
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-secondary uppercase tracking-wider mt-auto">
+                  <span>Learn More</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* -- OUR COMMITMENT -- */}
-      <section className="py-14 sm:py-20 bg-primary px-6 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-4xl">
-          <div className="flex flex-col items-center text-center gap-6">
-            <div className="h-14 w-14 rounded-2xl bg-secondary/20 flex items-center justify-center">
-              <Target className="h-7 w-7 text-secondary" />
-            </div>
-            <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">Our Commitment</span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold font-display text-white leading-tight max-w-2xl">
-              A Future Where Every Property Is Inspected
-            </h2>
-            <p className="text-white/75 text-sm sm:text-base leading-relaxed font-light max-w-2xl">
-              We envision a future where every property is inspected before purchase, handover, renovation, or maintenance — ensuring safety, quality, and peace of mind. Through innovation, integrity, and continuous improvement, Classic Solution aims to redefine the inspection industry and become the benchmark for excellence in home and property inspection services across India.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 mt-2">
-              <Link
-                href="/contact"
-                className="px-8 py-3.5 bg-secondary hover:bg-secondary-light text-white font-bold rounded-full shadow-md transition-all text-xs uppercase tracking-wider"
-              >
-                Book an Inspection
-              </Link>
-              <Link
-                href="/services"
-                className="px-8 py-3.5 border border-white/30 hover:border-white/60 text-white font-bold rounded-full transition-all text-xs uppercase tracking-wider"
-              >
-                Explore Services
-              </Link>
-            </div>
+      {/* -- CTA -- */}
+      <section className="py-12 sm:py-16 bg-primary px-4 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-3xl text-center flex flex-col items-center gap-5">
+          <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-white leading-tight">
+            Partner With Classic Solution for Safer, Energy-Efficient Assets
+          </h2>
+          <div className="flex flex-col sm:flex-row gap-4 mt-1">
+            <Link
+              href="/contact"
+              className="px-8 py-3.5 bg-secondary hover:bg-secondary-light text-white font-bold rounded-full shadow-md transition-all text-xs uppercase tracking-wider"
+            >
+              Contact Us
+            </Link>
+            <Link
+              href="/services"
+              className="px-8 py-3.5 border border-white/30 hover:border-white/60 text-white font-bold rounded-full transition-all text-xs uppercase tracking-wider"
+            >
+              Explore Services
+            </Link>
           </div>
         </div>
       </section>
