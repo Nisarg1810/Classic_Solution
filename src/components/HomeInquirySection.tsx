@@ -74,13 +74,13 @@ export default function HomeInquirySection() {
       {/* Subtle background image + navy overlay */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/images/banner_health_safety.png"
+          src="/images/inquiry-bg.jpg"
           alt="Property inspection consultation"
           fill
-          className="object-cover object-center opacity-25"
+          className="object-cover object-center opacity-45"
           unoptimized
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#072146] via-[#072146]/90 to-[#072146]/70" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#072146] via-[#072146]/85 to-[#072146]/55" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -101,7 +101,7 @@ export default function HomeInquirySection() {
           <ul className="flex flex-col gap-3 mb-8 text-xs sm:text-sm text-white/90">
             <li className="flex items-center gap-2.5">
               <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
-              <span>6,000+ inspections across homes, properties and projects</span>
+              <span>2,000+ inspections across homes, properties and projects</span>
             </li>
             <li className="flex items-center gap-2.5">
               <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
