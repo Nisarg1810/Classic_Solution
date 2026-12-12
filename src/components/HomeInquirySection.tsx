@@ -77,10 +77,10 @@ export default function HomeInquirySection() {
           src="/images/inquiry-bg.jpg"
           alt="Property inspection consultation"
           fill
-          className="object-cover object-center opacity-45"
+          className="object-cover object-left opacity-55"
           unoptimized
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#072146] via-[#072146]/85 to-[#072146]/55" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#072146]/90 via-[#072146]/65 to-[#072146]/45" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
