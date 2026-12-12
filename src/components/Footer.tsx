@@ -173,7 +173,7 @@ export default function Footer() {
                 <div className="h-6 w-6 rounded-md bg-secondary/10 flex items-center justify-center shrink-0 mt-0.5">
                   <Mail className="h-3 w-3 text-secondary" />
                 </div>
-                <a href="mailto:classicsolution931@gmail.com" className="hover:text-secondary transition-colors whitespace-nowrap">
+                <a href="mailto:classicsolution931@gmail.com" className="hover:text-secondary transition-colors break-all sm:break-normal">
                   classicsolution931@gmail.com
                 </a>
               </div>

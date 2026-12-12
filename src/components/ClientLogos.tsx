@@ -3,7 +3,7 @@
 export default function ClientLogos() {
   return (
     <section className="py-14 sm:py-20 bg-white border-t border-brand-border/20">
-      <div className="mx-auto max-w-5xl px-8 sm:px-16 lg:px-28">
+      <div className="mx-auto max-w-5xl px-4 sm:px-10 lg:px-20">
 
         {/* Centered Heading */}
         <div className="text-center mb-8">

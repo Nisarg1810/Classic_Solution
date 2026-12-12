@@ -28,7 +28,7 @@ const categories = [
 
 export default function LatestUpdates() {
   return (
-    <section className="py-14 sm:py-20 bg-[#f5f5f5] px-8 sm:px-16 lg:px-28 border-t border-neutral-200">
+    <section className="py-14 sm:py-20 bg-[#f5f5f5] px-4 sm:px-10 lg:px-20 border-t border-neutral-200">
       <div className="mx-auto max-w-5xl">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
           {categories.map((cat) => (

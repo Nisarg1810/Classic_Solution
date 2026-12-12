@@ -93,7 +93,7 @@ export default function ContactPage() {
                   </div>
                   <p className="text-xs font-bold text-brand-muted uppercase tracking-wider mb-1">{item.label}</p>
                   {item.href ? (
-                    <a href={item.href} className="text-sm font-semibold text-primary hover:text-secondary transition-colors leading-snug block mb-1">
+                    <a href={item.href} className="text-sm font-semibold text-primary hover:text-secondary transition-colors leading-snug block mb-1 break-all sm:break-words">
                       {item.value}
                     </a>
                   ) : (

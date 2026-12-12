@@ -33,7 +33,7 @@ export default function FeaturedVideos() {
         <div className="absolute inset-0 bg-[#111]/75" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-5xl px-8 sm:px-16 lg:px-28">
+      <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-10 lg:px-20">
         {/* Heading */}
         <h2 className="text-2xl sm:text-3xl font-bold text-white text-center mb-10 tracking-wide">
           Featured Videos
