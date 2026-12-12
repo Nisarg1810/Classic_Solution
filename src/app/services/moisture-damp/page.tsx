@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, CheckCircle2, Home, Flame } from "lucide-react";
+import { ArrowLeft, Home } from "lucide-react";
 import PageHero from "@/components/PageHero";
 
 const methodology = {
@@ -17,34 +17,6 @@ const portfolioList = [
   "to Offices, Hospitals, Malls, Warehouses, Factories",
   "to 5 star Hotels",
   "to Properties of India’s top Businessmen & Celebrities."
-];
-
-
-
-const symptoms = [
-  "Visual Leak",
-  "Popping/ Peeling of Paint",
-  "Peeling of Wallpaper",
-  "Termite Presence",
-  "Woodwork Deterioration",
-  "Darker Patch in Wall/ Ceiling",
-  "Mold Growth",
-  "Rust",
-  "Collapsed False Ceiling"
-];
-
-const circularSymptoms = [
-  { name: "Water Leakage", img: "/images/moisture_symptom_1.png" },
-  { name: "Woodwork Deterioration", img: "/images/moisture_symptom_2.png" },
-  { name: "Dark Patches on Ceiling", img: "/images/moisture_symptom_3.png" },
-  { name: "Mold", img: "/images/moisture_symptom_4.png" }
-];
-
-const deliverables = [
-  "Moisture mapping using Thermal Imaging Technology.",
-  "Inspection of the related Plumbing Systems / Shafts / Peripheral Areas.",
-  "Identifying the reason & exact source of Moisture / Damp / Seepage / Leakage.",
-  "Solution recommendations."
 ];
 
 export default function ServicesMoistureDamp() {
@@ -230,100 +202,6 @@ export default function ServicesMoistureDamp() {
           <div className="text-base sm:text-lg font-bold text-primary text-center pt-4 border-t border-brand-border/30">
             We have inspected it all.......
           </div>
-        </section>
-
-
-
-        {/* Common Symptoms checklist and Circular image preview grid */}
-        <section className="bg-white border border-brand-border/30 rounded-2xl p-6 sm:p-8 shadow-sm mb-10 text-left">
-          <h3 className="text-lg sm:text-xl font-bold text-primary font-display mb-6 border-b border-brand-border pb-3">
-            Common Symptoms
-          </h3>
-
-          {/* Checklist in 3 columns */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-y-3 gap-x-8 mb-8">
-            <div className="flex flex-col gap-3">
-              {symptoms.slice(0, 3).map((sym, idx) => (
-                <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-brand-text font-light">
-                  <Home className="h-4 w-4 text-secondary shrink-0 mt-0.5" />
-                  <span>{sym}</span>
-                </div>
-              ))}
-            </div>
-            <div className="flex flex-col gap-3">
-              {symptoms.slice(3, 6).map((sym, idx) => (
-                <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-brand-text font-light">
-                  <Home className="h-4 w-4 text-secondary shrink-0 mt-0.5" />
-                  <span>{sym}</span>
-                </div>
-              ))}
-            </div>
-            <div className="flex flex-col gap-3">
-              {symptoms.slice(6, 9).map((sym, idx) => (
-                <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-brand-text font-light">
-                  <Home className="h-4 w-4 text-secondary shrink-0 mt-0.5" />
-                  <span>{sym}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Circular previews below checklist */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-6 border-t border-brand-border/20 justify-center">
-            {circularSymptoms.map((item, idx) => (
-              <div key={idx} className="flex flex-col items-center gap-3">
-                <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full overflow-hidden border border-brand-border/40 shadow-sm bg-white">
-                  <Image src={item.img} alt={item.name} fill className="object-cover" unoptimized />
-                </div>
-                <span className="text-xs sm:text-sm font-semibold text-primary text-center leading-tight">
-                  {item.name}
-                </span>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Detection of hidden Moisture / Dampness / Leakage through Thermal Imaging technology */}
-        <section className="mb-10 bg-white border border-brand-border/30 rounded-2xl p-6 sm:p-8 shadow-sm text-left">
-          <h3 className="text-xl sm:text-2xl font-bold font-display text-primary mb-6">
-            Detection of hidden Moisture / Dampness / Leakage through Thermal Imaging technology
-          </h3>
-          <ul className="flex flex-col gap-4 text-sm font-light mb-8">
-            <li className="flex gap-2.5">
-              <Flame className="h-5 w-5 text-secondary shrink-0 mt-0.5" />
-              <span>Since concealed plumbing lines and internal moisture traps behind walls, tiles, and ceilings are impossible to see with the naked eye, tracing the exact root source of dampness or seepage is difficult, but precise detection is made easy with Thermal Imaging Technology.</span>
-            </li>
-            <li className="flex gap-2.5">
-              <Flame className="h-5 w-5 text-secondary shrink-0 mt-0.5" />
-              <span>Water leakage and moisture intrusion alter surface temperatures. Thermal imaging cameras map these subtle temperature variations across walls and floors, identifying concealed water leaks, seepage paths, and damp spots non-destructively without unnecessary breaking or chipping.</span>
-            </li>
-          </ul>
-
-          {/* Thermal Hot Moisture Scan Banner */}
-          <div className="relative w-full rounded-2xl overflow-hidden border border-brand-border/30 bg-white shadow-premium mb-8 max-h-[360px] flex items-center justify-center">
-            <Image
-              src="/images/services/4/group_304_optimized.jpg"
-              alt="Visual vs Thermal imaging comparison showing hidden moisture and seepage behind walls"
-              width={1900}
-              height={550}
-              className="w-full h-auto object-cover max-h-[360px]"
-            />
-          </div>
-        </section>
-
-        {/* One Stop Solution Key List */}
-        <section className="bg-white border border-brand-border/30 rounded-2xl p-6 sm:p-8 shadow-sm mb-10 text-left">
-          <h3 className="text-base sm:text-lg font-bold text-primary font-display mb-6 border-b border-brand-border pb-3">
-            We present a One Stop Solution – Moisture Intrusion Inspections through Thermal Imaging Technology
-          </h3>
-          <ul className="space-y-3.5">
-            {deliverables.map((item, idx) => (
-              <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-brand-text font-light leading-relaxed">
-                <CheckCircle2 className="h-5 w-5 text-secondary shrink-0 mt-0.5" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
         </section>
 
         {/* 7. Footer Blog/Family Banner Image (Replaced with Group 270 logo) */}
