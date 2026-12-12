@@ -117,11 +117,12 @@ export default function GPRPage() {
           {/* Main GPR Survey Banner Image */}
           <div className="w-full relative aspect-[1200/550] sm:aspect-[1200/469] rounded-2xl sm:rounded-3xl overflow-hidden border border-brand-border/40 shadow-premium bg-white">
             <Image
-              src="/images/services/gpr/gpr_banner.jpg"
+              src="/images/hero-slide-4.png"
               alt="GPR Survey Banner"
               fill
               sizes="(max-width: 1200px) 100vw, 1200px"
-              className="object-contain"
+              className="object-cover"
+              unoptimized
               priority
             />
           </div>
