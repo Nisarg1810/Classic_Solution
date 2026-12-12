@@ -16,6 +16,20 @@ const serviceOptions = [
   "Energy Audit: Electrical Utilities",
 ];
 
+const propertyTypeOptions = [
+  "Home / Apartment / Villa",
+  "Residential Complex",
+  "Office / Commercial Space",
+  "Hotel / Resort",
+  "School / Institution",
+  "Hospital / Healthcare Facility",
+  "Retail Store / Mall",
+  "Developer Project",
+  "Industrial / Warehouse",
+  "Older / Heritage Property",
+  "Other",
+];
+
 interface FormState {
   fullName: string;
   mobile: string;
@@ -228,14 +242,19 @@ export default function HomeInquirySection() {
                     <label className="block text-xs font-bold text-primary mb-1">
                       Property Type
                     </label>
-                    <input
-                      type="text"
+                    <select
                       name="propertyType"
                       value={form.propertyType}
                       onChange={handleChange}
-                      placeholder="e.g. Home / Commercial Space / Other"
-                      className="w-full px-3.5 py-2.5 text-xs rounded-lg border border-brand-border/70 bg-white text-primary placeholder:text-gray-400 focus:outline-none focus:border-secondary"
-                    />
+                      className="w-full px-3.5 py-2.5 text-xs rounded-lg border border-brand-border/70 bg-white text-primary focus:outline-none focus:border-secondary"
+                    >
+                      <option value="">Select Property Type</option>
+                      {propertyTypeOptions.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
                   </div>
                 </div>
 
