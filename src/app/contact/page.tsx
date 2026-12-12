@@ -7,17 +7,31 @@ import {
 import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
 
+function TelephoneIcon({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M4.5 5.5C7.2 3.8 16.8 3.8 19.5 5.5C21 6.4 21.5 8.1 21 9.4C20.7 10.1 19.9 10.5 19.1 10.5H16.8C16 10.5 15.4 9.9 15.4 9.1V8C13.2 7.6 10.8 7.6 8.6 8V9.1C8.6 9.9 8 10.5 7.2 10.5H4.9C4.1 10.5 3.3 10.1 3 9.4C2.5 8.1 3 6.4 4.5 5.5Z" />
+      <path d="M7.5 11.5H16.5L19.2 16.6C19.8 17.8 18.9 19.2 17.5 19.2H6.5C5.1 19.2 4.2 17.8 4.8 16.6L7.5 11.5ZM12 13.5C10.9 13.5 10 14.4 10 15.5C10 16.6 10.9 17.5 12 17.5C13.1 17.5 14 16.6 14 15.5C14 14.4 13.1 13.5 12 13.5Z" />
+    </svg>
+  );
+}
+
 const contactDetails = [
   {
     icon: Phone,
-    label: "National Helpline",
-    value: "76000 78862",
+    label: "Phone number",
+    value: "+91 76000 78862",
     href: "tel:+917600078862",
     sub: "Mon-Sat, 9:30 AM – 7:30 PM",
   },
   {
-    icon: Phone,
-    label: "Telephone",
+    icon: TelephoneIcon,
+    label: "Telephone no",
     value: "0281 2990030",
     href: "tel:+912812990030",
     sub: "Office line",
