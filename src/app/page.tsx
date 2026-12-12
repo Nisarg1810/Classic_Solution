@@ -380,7 +380,7 @@ export default function Home() {
         <div className="mx-auto max-w-3xl text-center flex flex-col items-center gap-6">
           <div className="relative h-44 w-44 sm:h-48 sm:w-48">
             <Image
-              src="https://macj-abuyerschoice.com/wp-content/uploads/2017/07/intr-nachi.jpg"
+              src="/images/internachi-badge.jpg"
               alt="InterNACHI Certified Badge"
               fill
               className="object-contain"

@@ -56,7 +56,7 @@ export default function AboutInternachi() {
             {/* InterNACHI Badge */}
             <div className="relative aspect-video rounded-xl overflow-hidden border border-brand-border/40">
               <Image
-                src="https://macj-abuyerschoice.com/wp-content/uploads/2017/07/intr-nachi.jpg"
+                src="/images/internachi-badge.jpg"
                 alt="InterNACHI USA Certification Badge"
                 fill
                 className="object-cover"
