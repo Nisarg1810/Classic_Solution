@@ -3,9 +3,11 @@
 import { useEffect, useState } from "react";
 import { ArrowUp, Mail, ArrowDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import SampleReportModal from "@/components/SampleReportModal";
 
 export default function FloatButtons() {
   const [isVisible, setIsVisible] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
     const toggleVisibility = () => {
@@ -15,8 +17,13 @@ export default function FloatButtons() {
         setIsVisible(false);
       }
     };
+    const openModal = () => setIsModalOpen(true);
     window.addEventListener("scroll", toggleVisibility);
-    return () => window.removeEventListener("scroll", toggleVisibility);
+    window.addEventListener("open-sample-report-modal", openModal);
+    return () => {
+      window.removeEventListener("scroll", toggleVisibility);
+      window.removeEventListener("open-sample-report-modal", openModal);
+    };
   }, []);
 
   const scrollToTop = () => {
@@ -68,14 +75,15 @@ export default function FloatButtons() {
 
         {/* Action Buttons Row: Sample Inspection Report + Inquire Now */}
         <div className="flex items-center gap-2.5">
-          <a
-            href="/contact"
+          <button
+            type="button"
+            onClick={() => setIsModalOpen(true)}
             className="flex items-center gap-2 bg-secondary hover:bg-secondary-light text-white font-bold px-4 py-3 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 border border-white/10"
             aria-label="Sample Inspection Report"
           >
             <ArrowDown className="h-4 w-4" />
             <span className="text-xs tracking-wide">Sample Inspection Report</span>
-          </a>
+          </button>
 
           <a
             href="/contact"
@@ -87,6 +95,11 @@ export default function FloatButtons() {
           </a>
         </div>
       </div>
+
+      <SampleReportModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+      />
     </>
   );
 }

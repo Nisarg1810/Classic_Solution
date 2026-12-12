@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import { Mail, Phone, MapPin, ArrowDown } from "lucide-react";
@@ -219,13 +221,14 @@ export default function Footer() {
               <a href="#" className="hover:text-secondary transition-colors">Terms of Service</a>
               <Link href="/contact" className="hover:text-secondary transition-colors">Contact</Link>
             </div>
-            <Link
-              href="/contact"
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent("open-sample-report-modal"))}
               className="inline-flex items-center gap-2 bg-secondary hover:bg-secondary-light text-white font-bold px-4 py-2.5 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 text-xs tracking-wide"
             >
               <ArrowDown className="h-4 w-4" />
               <span>Sample Inspection Report</span>
-            </Link>
+            </button>
           </div>
         </div>
       </div>
