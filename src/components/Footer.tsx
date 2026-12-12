@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, ArrowDown } from "lucide-react";
 
 const quickLinks = [
   { label: "Home", href: "/" },
@@ -210,13 +210,22 @@ export default function Footer() {
       </div>
 
       {/* ── Bottom Bar ── */}
-      <div className="border-t border-neutral-100 py-3 px-6">
-        <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#bbb]">
+      <div className="border-t border-neutral-100 py-4 px-6">
+        <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#bbb]">
           <p>© {currentYear} Classic Solution. All rights reserved.</p>
-          <div className="flex gap-5">
-            <a href="#" className="hover:text-secondary transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-secondary transition-colors">Terms of Service</a>
-            <Link href="/contact" className="hover:text-secondary transition-colors">Contact</Link>
+          <div className="flex flex-col items-center sm:items-end gap-3">
+            <div className="flex gap-5">
+              <a href="#" className="hover:text-secondary transition-colors">Privacy Policy</a>
+              <a href="#" className="hover:text-secondary transition-colors">Terms of Service</a>
+              <Link href="/contact" className="hover:text-secondary transition-colors">Contact</Link>
+            </div>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 bg-secondary hover:bg-secondary-light text-white font-bold px-4 py-2.5 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 text-xs tracking-wide"
+            >
+              <ArrowDown className="h-4 w-4" />
+              <span>Sample Inspection Report</span>
+            </Link>
           </div>
         </div>
       </div>
