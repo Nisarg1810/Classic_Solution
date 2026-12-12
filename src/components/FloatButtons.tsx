@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUp, Mail } from "lucide-react";
+import { ArrowUp, Mail, ArrowDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function FloatButtons() {
@@ -66,15 +66,26 @@ export default function FloatButtons() {
           </svg>
         </motion.a>
 
-        {/* Inquire Now Button */}
-        <a
-          href="/contact"
-          className="flex items-center gap-2 bg-secondary hover:bg-secondary-light text-white font-bold px-4 py-3 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 border border-white/10"
-          aria-label="Inquire Now"
-        >
-          <Mail className="h-4 w-4" />
-          <span className="text-xs uppercase tracking-wider">Inquire Now</span>
-        </a>
+        {/* Action Buttons Row: Sample Inspection Report + Inquire Now */}
+        <div className="flex items-center gap-2.5">
+          <a
+            href="/contact"
+            className="flex items-center gap-2 bg-secondary hover:bg-secondary-light text-white font-bold px-4 py-3 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 border border-white/10"
+            aria-label="Sample Inspection Report"
+          >
+            <ArrowDown className="h-4 w-4" />
+            <span className="text-xs tracking-wide">Sample Inspection Report</span>
+          </a>
+
+          <a
+            href="/contact"
+            className="flex items-center gap-2 bg-secondary hover:bg-secondary-light text-white font-bold px-4 py-3 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 border border-white/10"
+            aria-label="Inquire Now"
+          >
+            <Mail className="h-4 w-4" />
+            <span className="text-xs uppercase tracking-wider">Inquire Now</span>
+          </a>
+        </div>
       </div>
     </>
   );
