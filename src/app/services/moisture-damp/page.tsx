@@ -5,12 +5,6 @@ import Image from "next/image";
 import { ArrowLeft, Home } from "lucide-react";
 import PageHero from "@/components/PageHero";
 
-const methodology = {
-  ts: ["Latest Tools", "Technology", "Expert & Trained Team"],
-  ds: ["Detect the Issue", "Describe the Source", "Direct the Solution"],
-  ls: ["Least Cost", "Least Destructive", "Long term Solutions"]
-};
-
 const portfolioList = [
   "1 Bed-room apartment to a 20 Bed-room palace type Bungalow",
   "to the projects of leading Real Estate Developers",
@@ -59,25 +53,6 @@ export default function ServicesMoistureDamp() {
           </p>
         </div>
 
-        {/* 2. Damage Graphic Banner */}
-        <div className="w-full rounded-2xl overflow-hidden shadow-sm border border-brand-border/40 mb-6 bg-white">
-          <Image
-            src="/images/moisture_2.png"
-            alt="Causes severe damage to property diagram"
-            width={3566}
-            height={1655}
-            className="w-full h-auto"
-            unoptimized
-          />
-        </div>
-
-        {/* Sick Building Syndrome Text Block */}
-        <div className="text-left mb-10 bg-white border border-brand-border/30 rounded-2xl p-6 shadow-sm">
-          <h3 className="text-base sm:text-lg lg:text-xl font-bold text-primary font-display mb-2">
-            It creates Sick Building Syndrome – serious human health hazard, being the source of sleeping diseases like respiratory problems, allergies, asthma & skin diseases.
-          </h3>
-        </div>
-
         {/* 3. Demon/Health Graphic Banner */}
         <div className="w-full rounded-2xl overflow-hidden shadow-sm border border-brand-border/40 mb-6 bg-white">
           <Image
@@ -97,17 +72,6 @@ export default function ServicesMoistureDamp() {
           </h3>
         </div>
 
-        {/* 4. WhatsApp / Solutions Ribbon Image */}
-        <div className="relative w-full aspect-[22/3] rounded-xl overflow-hidden shadow-sm border border-brand-border/40 mb-6 bg-white">
-          <Image
-            src="https://macj-abuyerschoice.com/wp-content/uploads/2023/08/WhatsApp-Image-2023-08-03-at-15.00.42-1.jpeg"
-            alt="Presently all related solutions are High Cost Destructive Short Term ribbon"
-            fill
-            className="object-contain"
-            unoptimized
-          />
-        </div>
-
         {/* Specialist Doctor Text block */}
         <div className="text-left mb-10 bg-white border border-brand-border/30 rounded-2xl p-6 shadow-sm">
           <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-primary font-display mb-3">
@@ -117,62 +81,6 @@ export default function ServicesMoistureDamp() {
             We are the first and best company in India which can find the exact source of a damp or a concealed seepage or leakage through non-destructive methods.
           </p>
         </div>
-
-        {/* 5. Stethoscope Banner Image */}
-        <div className="w-full rounded-2xl overflow-hidden shadow-sm border border-brand-border/40 mb-6 bg-white">
-          <Image
-            src="/images/moisture_4.png"
-            alt="Property doctor stethoscope diagram"
-            width={4062}
-            height={1627}
-            className="w-full h-auto"
-            unoptimized
-          />
-        </div>
-
-        {/* 3T, 3D, and 3Ls Framework */}
-        <section className="bg-white border border-brand-border/30 rounded-2xl p-6 shadow-sm mb-10 text-left">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* 3 Ts */}
-            <div className="p-4 bg-brand-light rounded-xl border border-brand-border/20">
-              <h4 className="text-sm font-bold text-red-600 mb-3">We use our <b>3 T</b>s</h4>
-              <ul className="space-y-2 text-xs sm:text-sm text-brand-muted font-light">
-                {methodology.ts.map((t, i) => (
-                  <li key={i} className="flex items-center gap-1.5">
-                    <Home className="h-4 w-4 text-secondary shrink-0" />
-                    <span>{t}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* 3 Ds */}
-            <div className="p-4 bg-brand-light rounded-xl border border-brand-border/20">
-              <h4 className="text-sm font-bold text-red-600 mb-3">To do the <b>3 D</b>s</h4>
-              <ul className="space-y-2 text-xs sm:text-sm text-brand-muted font-light">
-                {methodology.ds.map((d, i) => (
-                  <li key={i} className="flex items-center gap-1.5">
-                    <Home className="h-4 w-4 text-secondary shrink-0" />
-                    <span>{d}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* 3 Ls */}
-            <div className="p-4 bg-brand-light rounded-xl border border-brand-border/20">
-              <h4 className="text-sm font-bold text-red-600 mb-3">Resulting in <b>3 L</b>s</h4>
-              <ul className="space-y-2 text-xs sm:text-sm text-brand-muted font-light">
-                {methodology.ls.map((l, i) => (
-                  <li key={i} className="flex items-center gap-1.5">
-                    <Home className="h-4 w-4 text-secondary shrink-0" />
-                    <span>{l}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
 
         {/* 6. Skyline Skyline Banner Image */}
         <div className="w-full rounded-2xl overflow-hidden shadow-sm border border-brand-border/40 mb-6 bg-white">
