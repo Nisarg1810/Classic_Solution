@@ -5,16 +5,16 @@ import { Play, X } from "lucide-react";
 
 const featuredVideos = [
   {
-    id: "UHt1RqhpNVM",
-    title: "Office Timing ka Maara DEV Hamara, Bhag Bhag ke Thak gaya Bechara !!!",
+    id: "sr8zlkYuG0o",
+    title: "Find out the root cause of seepage leakage in your home.",
   },
   {
-    id: "GvbXO3pIHpk",
-    title: "Live Demo on Home Inspection Process. Learn How it is Done!",
+    id: "vmjodzFsE-U",
+    title: "Co-Sponsor in Rajkot Builders Association — Huge Success & Appreciation",
   },
   {
-    id: "r6n5hkmGxDI",
-    title: "Explaining the Home Inspection Process Step by Step",
+    id: "mXJv8BgNzko",
+    title: "Hidden Water Leakage?",
   },
 ];
 
