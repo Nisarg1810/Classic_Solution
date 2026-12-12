@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { X, ArrowRight, CheckCircle2, AlertCircle } from "lucide-react";
+import { X, ArrowRight, CheckCircle2, AlertCircle, Download } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface SampleReportModalProps {
@@ -42,7 +42,16 @@ export default function SampleReportModal({ isOpen, onClose }: SampleReportModal
 
     setError("");
     setStatus("submitting");
-    await new Promise((resolve) => setTimeout(resolve, 900));
+    await new Promise((resolve) => setTimeout(resolve, 600));
+
+    // Trigger PDF download in the user's browser
+    const link = document.createElement("a");
+    link.href = "/reports/PQR_Sample_Report.pdf";
+    link.download = "PQR_Sample_Report.pdf";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
     setStatus("success");
     setName("");
     setEmail("");
@@ -93,18 +102,28 @@ export default function SampleReportModal({ isOpen, onClose }: SampleReportModal
                   <CheckCircle2 className="h-8 w-8" />
                 </div>
                 <h3 className="text-lg font-bold text-primary font-display">
-                  Request Submitted!
+                  Your Sample Report is Downloading!
                 </h3>
                 <p className="text-xs sm:text-sm text-brand-muted max-w-md leading-relaxed">
-                  Thank you for your enquiry. Our team will share the sample inspection report and connect with you shortly.
+                  Thank you for your enquiry. Your sample inspection report download should start automatically. If it doesn&apos;t, click below.
                 </p>
-                <button
-                  type="button"
-                  onClick={handleResetAndClose}
-                  className="mt-2 px-6 py-2.5 bg-primary text-white text-xs font-bold rounded-lg hover:bg-primary-light transition-colors"
-                >
-                  Close
-                </button>
+                <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
+                  <a
+                    href="/reports/PQR_Sample_Report.pdf"
+                    download="PQR_Sample_Report.pdf"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-secondary hover:bg-secondary-light text-white text-xs font-bold rounded-lg transition-colors"
+                  >
+                    <Download className="h-4 w-4" />
+                    <span>Download PDF</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleResetAndClose}
+                    className="px-6 py-2.5 bg-primary text-white text-xs font-bold rounded-lg hover:bg-primary-light transition-colors"
+                  >
+                    Close
+                  </button>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
