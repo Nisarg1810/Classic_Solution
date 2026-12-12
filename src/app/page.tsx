@@ -12,6 +12,7 @@ import ClientLogos from "@/components/ClientLogos";
 import HomeInquirySection from "@/components/HomeInquirySection";
 import FeaturedVideos from "@/components/FeaturedVideos";
 import LatestUpdates from "@/components/LatestUpdates";
+import HowItWorksSection from "@/components/HowItWorksSection";
 
 const stats = [
   { value: "8,000+", label: "Inspections Completed" },
@@ -314,6 +315,9 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      {/* -- 9.2. HOW IT WORKS -- */}
+      <HowItWorksSection />
 
       {/* -- 9.5. LATEST UPDATES -- */}
       <LatestUpdates />
