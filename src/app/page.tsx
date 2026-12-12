@@ -1,17 +1,10 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  Droplets, Search, Zap, Thermometer,
-  ArrowRight, PhoneCall, Shield,
-  Award, CheckSquare, Eye, FileText,
-  Video, Play, ExternalLink, HelpCircle,
-  Home as HomeIcon, Layers, AlertTriangle,
-  ChevronLeft, ChevronRight
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import HeroSlider from "@/components/HeroSlider";
 import Testimonials from "@/components/Testimonials";
@@ -71,96 +64,32 @@ const homeHighlights = [
 
 const coverageCategories = [
   {
-    id: "Home Inspection",
-    label: "Home Inspection",
+    id: "elements",
+    label: "Inspection Elements & Systems",
     items: [
-      { name: "Bedroom", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/bedroom01-360x240.jpg" },
-      { name: "Living Room", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/livingroom-360x240.jpg" },
-      { name: "Kitchen", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/kichen02-360x240.jpg" },
-      { name: "Bathroom", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/bathroom01-360x240.jpg" },
-      { name: "Lobby", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/Lobby-Area-Site03-360x240.jpg" },
-      { name: "Balcony", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/Balconies03-360x240.jpg" },
-      { name: "Terrace", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/Terrace-360x240.jpg" },
-      { name: "Servants Room", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/Servants-Room-360x240.jpg" }
-    ]
+      { name: "Walls, Ceilings & Floors", image: "/images/coverage/5.png" },
+      { name: "Plumbing & Drainage", image: "/images/coverage/6.png" },
+      { name: "Damp, Seepage & Leakage", image: "/images/coverage/7.png" },
+      { name: "Doors & Windows", image: "/images/coverage/8.png" },
+      { name: "Electrical & Safety", image: "/images/coverage/9.png" },
+      { name: "Fittings & Fixtures", image: "/images/coverage/10.png" },
+    ],
   },
   {
-    id: "Areas",
-    label: "Areas",
+    id: "property-types",
+    label: "Property Types",
     items: [
-      { name: "Bedroom", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/bedroom01-360x240.jpg" },
-      { name: "Living Room", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/livingroom-360x240.jpg" },
-      { name: "Kitchen", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/kichen02-360x240.jpg" },
-      { name: "Bathroom", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/bathroom01-360x240.jpg" },
-      { name: "Lobby", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/Lobby-Area-Site03-360x240.jpg" },
-      { name: "Balcony", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/Balconies03-360x240.jpg" },
-      { name: "Terrace", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/Terrace-360x240.jpg" },
-      { name: "Servants Room", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/Servants-Room-360x240.jpg" }
-    ]
+      { name: "Homes, Villas & Apartments", image: "/images/coverage/11.png" },
+      { name: "Residential Complexes", image: "/images/coverage/12.png" },
+      { name: "Offices & Commercial", image: "/images/coverage/13.png" },
+      { name: "Hotels & Resorts", image: "/images/coverage/14.png" },
+      { name: "Schools & Institutions", image: "/images/coverage/15.png" },
+      { name: "Hospitals & Healthcare Facilities", image: "/images/coverage/16.png" },
+      { name: "Retail Stores & Malls", image: "/images/coverage/17.png" },
+      { name: "Developer Projects", image: "/images/coverage/18.png" },
+      { name: "Older & Heritage Properties", image: "/images/coverage/19.png" },
+    ],
   },
-  {
-    id: "Elements",
-    label: "Elements",
-    items: [
-      { name: "Wall", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/wall-360x240.jpg" },
-      { name: "Ceiling", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/ciling-1-360x240.jpg" },
-      { name: "Floor", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/floor-360x240.jpg" },
-      { name: "Door", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/door-1-360x240.jpg" },
-      { name: "Window", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/window-360x240.jpg" },
-      { name: "Plumbing", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/plumbing-360x240.jpg" },
-      { name: "Electrical", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/electrical-1-360x240.jpg" },
-      { name: "Stair Steps", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/Stair-Steps-360x240.jpg" },
-      { name: "Exhaust Systems", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/Exhaust-Systems01-360x240.jpg" },
-      { name: "Countertops", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/Countertops01-360x240.jpg" },
-      { name: "Cabinets", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/Cabinets02-360x240.jpg" },
-      { name: "Air Conditioning Systems", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/Air-Conditioning-Systems02-360x240.jpg" }
-    ]
-  },
-  {
-    id: "Coverage",
-    label: "Coverage",
-    items: [
-      { name: "Material Types", image: "https://macj-abuyerschoice.com/wp-content/uploads/2018/12/Coverage-04-1-360x240.jpg" },
-      { name: "Installation & Finishing", image: "https://macj-abuyerschoice.com/wp-content/uploads/2019/01/Coverage-02-360x240.jpg" },
-      { name: "Operations & Functionality", image: "https://macj-abuyerschoice.com/wp-content/uploads/2019/01/Coverage-03-360x240.jpg" },
-      { name: "General Safety", image: "https://macj-abuyerschoice.com/wp-content/uploads/2019/01/general-360x240.jpg" }
-    ]
-  },
-  {
-    id: "3D of Issues",
-    label: "3D of Issues",
-    items: [
-      { name: "Detect the Issue", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/detect-1-360x240.jpg" },
-      { name: "Describe the Issue", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/describe-1-360x240.jpg" },
-      { name: "Direct the Solution", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/Direct-360x240.jpg" },
-      { name: "Our Satisfied Customer", image: "https://macj-abuyerschoice.com/wp-content/uploads/2019/01/customer-1-360x240.jpg" }
-    ]
-  },
-  {
-    id: "Common Issues",
-    label: "Common Issues",
-    items: [
-      { name: "Popping of Paint", image: "https://macj-abuyerschoice.com/wp-content/uploads/2019/01/popping-360x240.jpg" },
-      { name: "Visual Image of Wall", image: "https://macj-abuyerschoice.com/wp-content/uploads/2018/12/Portfolio09-360x240.jpg" },
-      { name: "Infrared Showing Moisture", image: "https://macj-abuyerschoice.com/wp-content/uploads/2018/12/Portfolio10-360x240.jpg" },
-      { name: "Cracked Tiles", image: "https://macj-abuyerschoice.com/wp-content/uploads/2018/12/Portfolio05-360x240.jpg" },
-      { name: "Damaged Lock", image: "https://macj-abuyerschoice.com/wp-content/uploads/2018/12/Portfolio06-360x240.jpg" },
-      { name: "Improper Gasket Installation", image: "https://macj-abuyerschoice.com/wp-content/uploads/2018/12/Portfolio08-360x240.jpg" },
-      { name: "No Grouting in Outlet", image: "https://macj-abuyerschoice.com/wp-content/uploads/2018/12/Portfolio07-360x240.jpg" },
-      { name: "Poor Workmanship", image: "https://macj-abuyerschoice.com/wp-content/uploads/2018/12/Portfolio03-360x240.jpg" }
-    ]
-  },
-  {
-    id: "Scope of Services",
-    label: "Scope of Services",
-    items: [
-      { name: "Complete Home / Property Inspection", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/01/Scope-of-Services-01-360x240.jpg" },
-      { name: "Damp / Seepage Assessment through Thermal Imaging", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/04/outside-360x240.jpg" },
-      { name: "Electrical Inspections of a Home / Property", image: "https://macj-abuyerschoice.com/wp-content/uploads/2019/01/Scope-of-Services-03-360x240.jpg" },
-      { name: "Complete Property Care for NRIs / CCCs", image: "https://macj-abuyerschoice.com/wp-content/uploads/2019/01/Scope-of-Services-04-1-360x240.jpg" },
-      { name: "Construction Finishing Inspection for Developers", image: "https://macj-abuyerschoice.com/wp-content/uploads/2017/01/Scope-of-Services-02-360x240.jpg" }
-    ]
-  }
 ];
 
 const alliances = [
@@ -200,27 +129,10 @@ const videosList = [
 ];
 
 export default function Home() {
-  const [activeTab, setActiveTab] = useState("Home Inspection");
-  const scrollRef = useRef<HTMLDivElement>(null);
-
-  const handleTabChange = (tabId: string) => {
-    setActiveTab(tabId);
-    if (scrollRef.current) {
-      scrollRef.current.scrollTo({ left: 0, behavior: "smooth" });
-    }
-  };
+  const [activeTab, setActiveTab] = useState("elements");
 
   const activeCategory = coverageCategories.find(c => c.id === activeTab) || coverageCategories[0];
   const items = activeCategory.items;
-
-  const scroll = (direction: "left" | "right") => {
-    if (scrollRef.current) {
-      const { scrollLeft, clientWidth } = scrollRef.current;
-      const cardWidth = window.innerWidth < 768 ? clientWidth * 0.8 : 310;
-      const scrollAmount = direction === "left" ? -cardWidth : cardWidth;
-      scrollRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
-    }
-  };
 
   return (
     <div className="relative w-full">
@@ -275,97 +187,93 @@ export default function Home() {
       {/* -- 4.5. FEATURED VIDEOS -- */}
       <FeaturedVideos />
 
-      {/* -- 5. HOME INSPECTION COVERAGE -- */}
-      <section className="py-14 sm:py-20 bg-[#fbfbfb] px-8 sm:px-16 lg:px-28 border-t border-brand-border/20">
-        <div className="mx-auto max-w-5xl">
+      {/* -- 5. INSPECTION COVERAGE -- */}
+      <section className="py-14 sm:py-20 bg-[#f6f8fb] px-6 sm:px-10 lg:px-16 border-t border-brand-border/20">
+        <div className="mx-auto max-w-6xl">
           {/* Centered Heading */}
-          <div className="text-center mb-8 sm:mb-12">
-            <h2 className="text-2xl sm:text-3.5xl font-bold font-display text-[#333333]">
-              Home Inspection Coverage
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-secondary">
+              Inspection Coverage
             </h2>
+            <p className="text-lg sm:text-2xl font-extrabold font-display text-primary mt-1">
+              What We Inspect in Your Property?
+            </p>
+            <p className="text-xs sm:text-sm text-brand-muted mt-2 font-light">
+              From Homes to Large Properties. We Inspect Across the Property Ecosystem.
+            </p>
           </div>
 
-          {/* Navigation Tab Bar + Carousel Buttons */}
-          <div className="flex items-center justify-between border-b border-neutral-200 mb-8 pb-0.5 relative">
-            {/* Tabs List */}
-            <div className="flex items-center gap-6 sm:gap-8 overflow-x-auto scrollbar-none pr-8">
-              {coverageCategories.map((tab) => (
+          {/* Centered Pill Tabs */}
+          <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
+            {coverageCategories.map((tab) => {
+              const isSelected = activeTab === tab.id;
+              return (
                 <button
                   key={tab.id}
-                  onClick={() => handleTabChange(tab.id)}
-                  className={`py-3 px-0.5 text-xs sm:text-sm font-semibold tracking-wide transition-all border-b-2 relative whitespace-nowrap -mb-[2.5px] ${
-                    activeTab === tab.id
-                      ? "text-[#333333] border-secondary"
-                      : "text-[#999999] border-transparent hover:text-[#333333]"
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`px-5 py-2.5 rounded-lg text-xs font-bold transition-all duration-200 ${
+                    isSelected
+                      ? "bg-primary text-white shadow-sm"
+                      : "bg-white text-primary border border-gray-200 hover:border-primary/40"
                   }`}
                 >
                   {tab.label}
                 </button>
-              ))}
-            </div>
-
-            {/* Slider Navigation Buttons */}
-            <div className="flex items-center gap-1.5 shrink-0 bg-white pl-4">
-              <button
-                onClick={() => scroll("left")}
-                aria-label="Previous items"
-                className="h-9 w-9 border border-neutral-200 flex items-center justify-center transition-colors text-neutral-600 hover:bg-neutral-50 hover:text-secondary"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <button
-                onClick={() => scroll("right")}
-                aria-label="Next items"
-                className="h-9 w-9 border border-neutral-200 flex items-center justify-center transition-colors text-neutral-600 hover:bg-neutral-50 hover:text-secondary"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
+              );
+            })}
           </div>
 
-          {/* Scrollable Cards Container */}
-          <div
-            ref={scrollRef}
-            className="flex gap-6 overflow-x-auto scroll-smooth scrollbar-none snap-x snap-mandatory pb-4"
-          >
-            <AnimatePresence mode="wait">
-              {items.map((item, idx) => (
-                <motion.div
-                  key={`${activeTab}-${item.name}-${idx}`}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.25, ease: "easeOut" }}
-                  className="w-[280px] sm:w-[320px] md:w-[285px] shrink-0 snap-start bg-white border border-[#eaeaea] overflow-hidden shadow-sm hover:shadow-md transition-shadow relative flex flex-col group rounded-sm"
+          {/* Cards Grid */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.22 }}
+              className={
+                activeTab === "elements"
+                  ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+                  : "flex flex-wrap justify-center gap-5"
+              }
+            >
+              {items.map((item) => (
+                <div
+                  key={item.name}
+                  className={
+                    activeTab === "elements"
+                      ? "bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 group flex flex-col"
+                      : "w-full sm:w-[calc(50%-10px)] md:w-[calc(33.333%-14px)] lg:w-[calc(20%-16px)] bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 group flex flex-col"
+                  }
                 >
-                  {/* Aspect ratio 3:2 matching 360x240 exactly */}
-                  <div className="relative aspect-[3/2] w-full overflow-hidden bg-neutral-100">
+                  <div
+                    className={`relative w-full overflow-hidden bg-neutral-100 ${
+                      activeTab === "elements" ? "aspect-[16/10]" : "aspect-[4/3]"
+                    }`}
+                  >
                     <Image
                       src={item.image}
                       alt={item.name}
                       fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-103"
-                      sizes="(max-width: 640px) 280px, 320px"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       unoptimized
                     />
                   </div>
-                  {/* Card Footer Block */}
-                  <div className="p-4 bg-white border-t border-[#f4f4f4] relative flex items-center justify-between">
-                    <span className="text-xs sm:text-sm font-bold text-[#333333] transition-colors group-hover:text-secondary">
+                  <div
+                    className={`p-4 bg-white flex-1 flex items-center ${
+                      activeTab === "property-types" ? "justify-center text-center" : "justify-start text-left"
+                    }`}
+                  >
+                    <span className="text-sm font-bold text-primary group-hover:text-secondary transition-colors leading-snug">
                       {item.name}
                     </span>
-                    {/* Tiny gray corner triangle exactly in the bottom-right corner */}
-                    <svg
-                      className="absolute bottom-0 right-0 h-3.5 w-3.5 text-neutral-300 fill-current"
-                      viewBox="0 0 10 10"
-                    >
-                      <polygon points="10,0 10,10 0,10" />
-                    </svg>
                   </div>
-                </motion.div>
+                </div>
               ))}
-            </AnimatePresence>
-          </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </section>
 
