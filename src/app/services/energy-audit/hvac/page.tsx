@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
-import { Check, Flame, Wind, Snowflake, ArrowLeft, PhoneCall } from "lucide-react";
+import { Check, Flame, Wind, Snowflake } from "lucide-react";
 import PageHero from "@/components/PageHero";
 
 const generalScope = [
@@ -219,27 +218,6 @@ export default function HVACAuditPage() {
                 className="w-full h-auto"
                 unoptimized
               />
-            </div>
-          </div>
-
-          {/* Section 4: Call to Action & Back Link */}
-          <div className="border-t border-brand-border/40 pt-12 flex flex-col sm:flex-row gap-6 items-center justify-between bg-white p-6 sm:p-8 rounded-3xl border border-brand-border/20 shadow-premium">
-            <div className="flex items-center gap-4">
-              <div className="h-12 w-12 rounded-full bg-secondary flex items-center justify-center text-white shrink-0">
-                <PhoneCall className="h-5 w-5 animate-pulse" />
-              </div>
-              <div>
-                <p className="text-[10px] text-brand-muted uppercase font-bold tracking-wider">Need an expert consult?</p>
-                <p className="text-base sm:text-lg font-bold text-primary">Call Helpline: 76000 78862</p>
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-4 w-full sm:w-auto">
-              <Link href="/contact" className="flex-1 sm:flex-initial text-center px-6 py-3 bg-secondary hover:bg-secondary-light text-white font-bold rounded-full shadow-md transition-all text-xs uppercase tracking-wider">
-                Book HVAC Audit
-              </Link>
-              <Link href="/services" className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 text-xs font-bold text-primary hover:text-secondary uppercase tracking-wider border border-primary/20 hover:border-secondary px-5 py-3 rounded-full bg-white shadow-sm">
-                <ArrowLeft className="h-4 w-4" /> All Services
-              </Link>
             </div>
           </div>
 
