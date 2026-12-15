@@ -115,8 +115,60 @@ export default function OurClientsPage() {
         breadcrumbs={[{ label: "Clients & Reviews" }]}
       />
 
-      <section className="py-14 sm:py-20 bg-brand-light px-6 sm:px-8 lg:px-12">
+      <section className="py-14 sm:py-20 bg-brand-light px-4 sm:px-8 lg:px-12">
         <div className="mx-auto max-w-5xl flex flex-col gap-16">
+
+          {/* Testimonials */}
+          <div id="reviews" className="scroll-mt-28">
+            <div className="text-center max-w-2xl mx-auto mb-10">
+              <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">Client Reviews</span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-primary mt-2">Verified Client Testimonials</h2>
+              <p className="text-brand-muted mt-3 text-xs sm:text-sm leading-relaxed font-light">
+                Every review is from a real client who engaged Classic Solution for a property inspection service.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {testimonials.map((t) => (
+                <div
+                  key={t.id}
+                  className="bg-white border border-brand-border/30 rounded-3xl p-6 shadow-sm hover:shadow-premium hover:border-secondary/40 transition-all duration-300 flex flex-col justify-between relative"
+                >
+                  <div className="absolute right-5 top-5 text-primary/8">
+                    <Quote className="h-12 w-12" />
+                  </div>
+
+                  {/* Rating */}
+                  <div className="flex gap-1 mb-4 text-[#FBBF24]">
+                    {Array.from({ length: t.rating }).map((_, i) => (
+                      <Star key={i} className="h-4 w-4 fill-current" />
+                    ))}
+                  </div>
+
+                  {/* Service tag */}
+                  <span className="inline-block text-[10px] font-bold text-secondary uppercase tracking-widest bg-secondary/10 px-3 py-1 rounded-full mb-4 w-fit">
+                    {t.service}
+                  </span>
+
+                  {/* Comment */}
+                  <p className="text-brand-text text-xs sm:text-sm leading-relaxed italic mb-6 relative z-10 flex-grow">
+                    &ldquo;{t.comment}&rdquo;
+                  </p>
+
+                  {/* Author */}
+                  <div className="flex items-center gap-3 border-t border-brand-border/30 pt-4 mt-auto">
+                    <div className="relative h-11 w-11 shrink-0 rounded-full overflow-hidden border-2 border-secondary shadow-sm">
+                      <Image src={t.imageUrl} alt={t.name} fill className="object-cover" unoptimized />
+                    </div>
+                    <div>
+                      <h4 className="text-primary font-bold text-sm font-display">{t.name}</h4>
+                      <p className="text-[10px] text-brand-muted leading-snug">{t.role} · {t.location}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
 
           {/* Client logo marquee */}
           <div className="border-t border-brand-border/40 pt-14">
@@ -187,58 +239,6 @@ export default function OurClientsPage() {
                           <Image src={img.src} alt={img.alt} fill className="object-cover hover:scale-105 transition-transform duration-500" unoptimized />
                         </div>
                       ))}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Testimonials */}
-          <div id="reviews" className="border-t border-brand-border/40 pt-14 scroll-mt-28">
-            <div className="text-center max-w-2xl mx-auto mb-10">
-              <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">Client Reviews</span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-primary mt-2">Verified Client Testimonials</h2>
-              <p className="text-brand-muted mt-3 text-xs sm:text-sm leading-relaxed font-light">
-                Every review is from a real client who engaged Classic Solution for a property inspection service.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {testimonials.map((t) => (
-                <div
-                  key={t.id}
-                  className="bg-white border border-brand-border/30 rounded-3xl p-6 shadow-sm hover:shadow-premium hover:border-secondary/40 transition-all duration-300 flex flex-col justify-between relative"
-                >
-                  <div className="absolute right-5 top-5 text-primary/8">
-                    <Quote className="h-12 w-12" />
-                  </div>
-
-                  {/* Rating */}
-                  <div className="flex gap-1 mb-4 text-[#FBBF24]">
-                    {Array.from({ length: t.rating }).map((_, i) => (
-                      <Star key={i} className="h-4 w-4 fill-current" />
-                    ))}
-                  </div>
-
-                  {/* Service tag */}
-                  <span className="inline-block text-[10px] font-bold text-secondary uppercase tracking-widest bg-secondary/10 px-3 py-1 rounded-full mb-4 w-fit">
-                    {t.service}
-                  </span>
-
-                  {/* Comment */}
-                  <p className="text-brand-text text-xs sm:text-sm leading-relaxed italic mb-6 relative z-10 flex-grow">
-                    &ldquo;{t.comment}&rdquo;
-                  </p>
-
-                  {/* Author */}
-                  <div className="flex items-center gap-3 border-t border-brand-border/30 pt-4 mt-auto">
-                    <div className="relative h-11 w-11 shrink-0 rounded-full overflow-hidden border-2 border-secondary shadow-sm">
-                      <Image src={t.imageUrl} alt={t.name} fill className="object-cover" unoptimized />
-                    </div>
-                    <div>
-                      <h4 className="text-primary font-bold text-sm font-display">{t.name}</h4>
-                      <p className="text-[10px] text-brand-muted leading-snug">{t.role} · {t.location}</p>
                     </div>
                   </div>
                 </div>
