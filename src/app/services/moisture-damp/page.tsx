@@ -540,7 +540,7 @@ export default function ServicesMoistureDamp() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-4 bg-primary text-white rounded-2xl p-7 text-center flex flex-col items-center justify-center gap-2">
               <span className="text-4xl sm:text-5xl font-extrabold font-display text-secondary">
-                6,000+
+                2,000+
               </span>
               <h2 className="text-lg sm:text-xl font-bold font-display text-white">
                 Why Classic Solution?
@@ -588,11 +588,10 @@ export default function ServicesMoistureDamp() {
               return (
                 <div
                   key={idx}
-                  className={`border rounded-xl overflow-hidden transition-colors duration-200 ${
-                    isOpen
-                      ? "border-secondary/60 bg-white shadow-sm"
-                      : "border-gray-200 bg-white hover:border-primary/40"
-                  }`}
+                  className={`border rounded-xl overflow-hidden transition-colors duration-200 ${isOpen
+                    ? "border-secondary/60 bg-white shadow-sm"
+                    : "border-gray-200 bg-white hover:border-primary/40"
+                    }`}
                 >
                   <button
                     type="button"
