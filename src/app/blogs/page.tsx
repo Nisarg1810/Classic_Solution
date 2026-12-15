@@ -16,16 +16,16 @@ export default function BlogsPage() {
         breadcrumbs={[{ label: "Blogs" }]}
       />
 
-      <article className="mx-auto max-w-5xl px-4 sm:px-8 lg:px-12 mt-10">
-        <div className="bg-white border border-brand-border/40 rounded-3xl p-5 sm:p-10 lg:p-12 shadow-sm flex flex-col gap-6 text-sm sm:text-base text-brand-text leading-relaxed font-light">
+      <article className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 mt-10">
+        <div className="bg-white border border-brand-border/30 rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 shadow-sm flex flex-col gap-6 text-sm sm:text-base text-brand-text leading-relaxed font-light">
           {/* Featured Image 1 */}
-          <div className="w-full rounded-2xl overflow-hidden border border-brand-border/30">
+          <div className="w-full rounded-2xl overflow-hidden shadow-sm border border-brand-border/40 bg-white">
             <Image
               src="/images/blogs/image1.jpeg"
               alt="Protect Your Home from Unwanted Damage & Costly Repairs"
               width={1200}
               height={700}
-              className="w-full h-auto object-cover"
+              className="w-full h-auto max-h-[480px] object-cover"
               priority
               unoptimized
             />
@@ -64,8 +64,8 @@ export default function BlogsPage() {
           <p>Here are a few of the unwanted damages that we must check for immediate repair:</p>
 
           {/* 1 */}
-          <div className="w-full rounded-2xl overflow-hidden border border-brand-border/30">
-            <Image src="/images/blogs/image2.jpeg" alt="Cracks on walls and ceiling" width={1200} height={700} className="w-full h-auto" unoptimized />
+          <div className="w-full rounded-2xl overflow-hidden shadow-sm border border-brand-border/40 bg-white">
+            <Image src="/images/blogs/image2.jpeg" alt="Cracks on walls and ceiling" width={1200} height={700} className="w-full h-auto max-h-[460px] object-contain" unoptimized />
           </div>
           <div className="flex flex-col gap-3">
             <h3 className="text-base sm:text-lg font-bold text-primary font-display">
@@ -83,40 +83,40 @@ export default function BlogsPage() {
           </div>
 
           {/* 2 */}
-          <div className="w-full rounded-2xl overflow-hidden border border-brand-border/30">
-            <Image src="/images/blogs/image3.jpeg" alt="Fan box provision" width={1200} height={700} className="w-full h-auto" unoptimized />
+          <div className="w-full rounded-2xl overflow-hidden shadow-sm border border-brand-border/40 bg-white">
+            <Image src="/images/blogs/image3.jpeg" alt="Fan box provision" width={1200} height={700} className="w-full h-auto max-h-[460px] object-contain" unoptimized />
           </div>
           <p>
             <strong className="font-bold text-primary">2. Fan box provision:</strong> Many times, there are small cracks in the ceiling fan box provision, resulting from inferior quality of construction. Also, sometimes either there is no fan box provision provided or improperly placed. It leads to the weakening of the RCC ceiling during the rework.
           </p>
 
           {/* 3 */}
-          <div className="w-full rounded-2xl overflow-hidden border border-brand-border/30">
-            <Image src="/images/blogs/image4.jpeg" alt="Gap around window frames" width={1200} height={700} className="w-full h-auto" unoptimized />
+          <div className="w-full rounded-2xl overflow-hidden shadow-sm border border-brand-border/40 bg-white">
+            <Image src="/images/blogs/image4.jpeg" alt="Gap around window frames" width={1200} height={700} className="w-full h-auto max-h-[460px] object-contain" unoptimized />
           </div>
           <p>
             <strong className="font-bold text-primary">3. Gap around window frames:</strong> Gaps around window frames cause the most common damage inside the house. These gaps allow moisture, insects/termites to enter. Also, it leads to water seepage deteriorating the walls. Hence, it is important to fill in these gaps properly to prevent damages.
           </p>
 
           {/* 4 */}
-          <div className="w-full rounded-2xl overflow-hidden border border-brand-border/30">
-            <Image src="/images/blogs/image5.jpeg" alt="Gap around door frame" width={1200} height={700} className="w-full h-auto" unoptimized />
+          <div className="w-full rounded-2xl overflow-hidden shadow-sm border border-brand-border/40 bg-white">
+            <Image src="/images/blogs/image5.jpeg" alt="Gap around door frame" width={1200} height={700} className="w-full h-auto max-h-[460px] object-contain" unoptimized />
           </div>
           <p>
             <strong className="font-bold text-primary">4. Gap around door frame:</strong> If these gaps are not filled with proper material, then fixing of the frame with the wall will not be firm and will act as insect / termite hub. It may also lead to moisture / water seepage. Therefore, it needs to be filled properly to avoid problems in future. Its rectification procedure is easy, cost-effective and less time-consuming.
           </p>
 
           {/* 5 */}
-          <div className="w-full rounded-2xl overflow-hidden border border-brand-border/30">
-            <Image src="/images/blogs/image6.jpeg" alt="Hollow flooring" width={1200} height={700} className="w-full h-auto" unoptimized />
+          <div className="w-full rounded-2xl overflow-hidden shadow-sm border border-brand-border/40 bg-white">
+            <Image src="/images/blogs/image6.jpeg" alt="Hollow flooring" width={1200} height={700} className="w-full h-auto max-h-[460px] object-contain" unoptimized />
           </div>
           <p>
             <strong className="font-bold text-primary">5. Hollow flooring:</strong> Hollowness can lead to cracks in flooring &amp; looseness from bed mortar. This can lead to water intrusion through cracks and which can create further problems in other associated or attached areas and damp/ seepage issues.
           </p>
 
           {/* 6 */}
-          <div className="w-full rounded-2xl overflow-hidden border border-brand-border/30">
-            <Image src="/images/blogs/image7.jpeg" alt="Grout problems" width={1200} height={700} className="w-full h-auto" unoptimized />
+          <div className="w-full rounded-2xl overflow-hidden shadow-sm border border-brand-border/40 bg-white">
+            <Image src="/images/blogs/image7.jpeg" alt="Grout problems" width={1200} height={700} className="w-full h-auto max-h-[460px] object-contain" unoptimized />
           </div>
           <div className="flex flex-col gap-2">
             <p>
@@ -128,16 +128,16 @@ export default function BlogsPage() {
           </div>
 
           {/* 7 */}
-          <div className="w-full rounded-2xl overflow-hidden border border-brand-border/30">
-            <Image src="/images/blogs/image8.jpeg" alt="Electrical wiring problems" width={1200} height={700} className="w-full h-auto" unoptimized />
+          <div className="w-full rounded-2xl overflow-hidden shadow-sm border border-brand-border/40 bg-white">
+            <Image src="/images/blogs/image8.jpeg" alt="Electrical wiring problems" width={1200} height={700} className="w-full h-auto max-h-[460px] object-contain" unoptimized />
           </div>
           <p>
             <strong className="font-bold text-primary">7. Electrical wiring problems:</strong> Outdated or improper wiring leads to overheating, current loss, as well as a potential fire hazard. Also, improper dressing of wire can lead to overheating &amp; current loss and can create inconvenience during repair or maintenance. Factors like excessive dust and high temperature contribute to the house&apos;s wiring lifespan. Electrical issues such as electric leakage, damaged insulation, and overheating of wires are other major problems. In case of defects in electrical wires, they can cause hazards in the house and may even take human life in some cases.
           </p>
 
           {/* 8 */}
-          <div className="w-full rounded-2xl overflow-hidden border border-brand-border/30">
-            <Image src="/images/blogs/image9.jpeg" alt="Improper drainage for outflow of water" width={1200} height={700} className="w-full h-auto" unoptimized />
+          <div className="w-full rounded-2xl overflow-hidden shadow-sm border border-brand-border/40 bg-white">
+            <Image src="/images/blogs/image9.jpeg" alt="Improper drainage for outflow of water" width={1200} height={700} className="w-full h-auto max-h-[460px] object-contain" unoptimized />
           </div>
           <div className="flex flex-col gap-2">
             <p>
@@ -152,16 +152,16 @@ export default function BlogsPage() {
           </div>
 
           {/* 9 */}
-          <div className="w-full rounded-2xl overflow-hidden border border-brand-border/30">
-            <Image src="/images/blogs/image10.jpeg" alt="Improper ventilation" width={1200} height={700} className="w-full h-auto" unoptimized />
+          <div className="w-full rounded-2xl overflow-hidden shadow-sm border border-brand-border/40 bg-white">
+            <Image src="/images/blogs/image10.jpeg" alt="Improper ventilation" width={1200} height={700} className="w-full h-auto max-h-[460px] object-contain" unoptimized />
           </div>
           <p>
             <strong className="font-bold text-primary">9. Improper Ventilation:</strong> Poor ventilation causes condensation within the house and the growth of microbes, since excess moisture does not get the passage to exit. This trapped moisture damages the walls and the basic fabric of the house. In the long run, it not only reduces the longevity of your property but also harms your family health in a slow but severe manner.
           </p>
 
           {/* Other possible damages */}
-          <div className="w-full rounded-2xl overflow-hidden border border-brand-border/30">
-            <Image src="/images/blogs/image11.jpeg" alt="Other possible damages" width={1200} height={700} className="w-full h-auto" unoptimized />
+          <div className="w-full rounded-2xl overflow-hidden shadow-sm border border-brand-border/40 bg-white">
+            <Image src="/images/blogs/image11.jpeg" alt="Other possible damages" width={1200} height={700} className="w-full h-auto max-h-[460px] object-contain" unoptimized />
           </div>
           <div className="flex flex-col gap-2">
             <h3 className="text-base sm:text-lg font-bold text-primary font-display">
@@ -184,56 +184,56 @@ export default function BlogsPage() {
           </h2>
 
           {/* 12 */}
-          <div className="w-full rounded-2xl overflow-hidden border border-brand-border/30">
-            <Image src="/images/blogs/image12.jpeg" alt="Crack and damp check" width={1200} height={700} className="w-full h-auto" unoptimized />
+          <div className="w-full rounded-2xl overflow-hidden shadow-sm border border-brand-border/40 bg-white">
+            <Image src="/images/blogs/image12.jpeg" alt="Crack and damp check" width={1200} height={700} className="w-full h-auto max-h-[460px] object-contain" unoptimized />
           </div>
           <p>
             <strong className="font-bold text-primary">Crack and damp check:</strong> Always keep a check on internal and external cracks and dampness on the walls, roofs, ceiling, floor tiles, pillars, and other areas of your house. If you notice any such crack, do not delay in calling the experts and get it repaired immediately.
           </p>
 
           {/* 13 */}
-          <div className="w-full rounded-2xl overflow-hidden border border-brand-border/30">
-            <Image src="/images/blogs/image13.jpeg" alt="Proper ventilation" width={1200} height={700} className="w-full h-auto" unoptimized />
+          <div className="w-full rounded-2xl overflow-hidden shadow-sm border border-brand-border/40 bg-white">
+            <Image src="/images/blogs/image13.jpeg" alt="Proper ventilation" width={1200} height={700} className="w-full h-auto max-h-[460px] object-contain" unoptimized />
           </div>
           <p>
             <strong className="font-bold text-primary">Proper ventilation:</strong> Ensure proper ventilation in your house for eliminating moisture buildup and keeping air moving. Ventilation helps move out excess moisture out of living areas, preventing microbial growth and damage to structures and furnishings.
           </p>
 
           {/* 14 */}
-          <div className="w-full rounded-2xl overflow-hidden border border-brand-border/30">
-            <Image src="/images/blogs/image14.jpeg" alt="Fill gaps around window and door frames" width={1200} height={700} className="w-full h-auto" unoptimized />
+          <div className="w-full rounded-2xl overflow-hidden shadow-sm border border-brand-border/40 bg-white">
+            <Image src="/images/blogs/image14.jpeg" alt="Fill gaps around window and door frames" width={1200} height={700} className="w-full h-auto max-h-[460px] object-contain" unoptimized />
           </div>
           <p>
             <strong className="font-bold text-primary">Fill the gaps between the window and door frames:</strong> Any gaps around the window and door frames have to be filled with proper material so that there is no inflow / seepage of moisture, water, or insects. Also, ensure all the latches, slides, and panels are in proper condition. Window maintenance is easy, cost-effective, and less time-consuming. So, better get it done annually.
           </p>
 
           {/* 15 */}
-          <div className="w-full rounded-2xl overflow-hidden border border-brand-border/30">
-            <Image src="/images/blogs/image15.jpeg" alt="Check and repair hollowness of flooring" width={1200} height={700} className="w-full h-auto" unoptimized />
+          <div className="w-full rounded-2xl overflow-hidden shadow-sm border border-brand-border/40 bg-white">
+            <Image src="/images/blogs/image15.jpeg" alt="Check and repair hollowness of flooring" width={1200} height={700} className="w-full h-auto max-h-[460px] object-contain" unoptimized />
           </div>
           <p>
             <strong className="font-bold text-primary">Check and repair the hollowness of the flooring:</strong> The reason for checking for hollow spots in tiles is due to the possibility of either improper installation or other reasons for the bond of the tile to separate from the floor. If left unchecked, this can lead to the tile cracking and potentially breaking or damage. Aside from the aesthetics of such a result, it could also cause a tripping hazard. Do not overlook if you see any crack on the floor, even if it is minute, because what might look small to you can lead to major intrusion or seepage problems. Immediately call for the experts.
           </p>
 
           {/* 16 */}
-          <div className="w-full rounded-2xl overflow-hidden border border-brand-border/30">
-            <Image src="/images/blogs/image16.jpeg" alt="Checking grouts and repair" width={1200} height={700} className="w-full h-auto" unoptimized />
+          <div className="w-full rounded-2xl overflow-hidden shadow-sm border border-brand-border/40 bg-white">
+            <Image src="/images/blogs/image16.jpeg" alt="Checking grouts and repair" width={1200} height={700} className="w-full h-auto max-h-[460px] object-contain" unoptimized />
           </div>
           <p>
             <strong className="font-bold text-primary">Checking grouts and repair:</strong> Over time, the grout at tile joints deteriorates, leading to water intrusion and ultimately damaging the house. Hence, it is vitally important to repair / grout whenever spotted.
           </p>
 
           {/* 17 */}
-          <div className="w-full rounded-2xl overflow-hidden border border-brand-border/30">
-            <Image src="/images/blogs/image17.jpeg" alt="Maintenance of electrical system" width={1200} height={700} className="w-full h-auto" unoptimized />
+          <div className="w-full rounded-2xl overflow-hidden shadow-sm border border-brand-border/40 bg-white">
+            <Image src="/images/blogs/image17.jpeg" alt="Maintenance of electrical system" width={1200} height={700} className="w-full h-auto max-h-[460px] object-contain" unoptimized />
           </div>
           <p>
             <strong className="font-bold text-primary">Maintenance of electrical system:</strong> For a smooth running of all the electric appliances and accessories in your house, and avoiding any sort of fire life endangering hazards, it is important to have proper maintenance of the electrical system, including the wirings. Change faulty wires without delay. Regular electrical checks avoid high repairing expenses.
           </p>
 
           {/* 18 */}
-          <div className="w-full rounded-2xl overflow-hidden border border-brand-border/30">
-            <Image src="/images/blogs/image18.jpeg" alt="Plumbing and drainage check" width={1200} height={700} className="w-full h-auto" unoptimized />
+          <div className="w-full rounded-2xl overflow-hidden shadow-sm border border-brand-border/40 bg-white">
+            <Image src="/images/blogs/image18.jpeg" alt="Plumbing and drainage check" width={1200} height={700} className="w-full h-auto max-h-[460px] object-contain" unoptimized />
           </div>
           <p>
             <strong className="font-bold text-primary">Plumbing and drainage check:</strong> Leakage or blockage is a nightmare that requires immediate repair. Sometimes, it gives rise to damp patches. Always check the rooftop water tank, pump, and internal plumbing pipeline. Moreover, check the faucets for any damage. Annual cleaning and inspection of the plumbing pipes / system is a must, along with a check for leakage under the kitchen sink, pipes, valves, etc. Here is how leakage/seepage detection is done in a residential building by experts, using IR technology:{" "}
@@ -248,8 +248,8 @@ export default function BlogsPage() {
           </p>
 
           {/* 19 */}
-          <div className="w-full rounded-2xl overflow-hidden border border-brand-border/30">
-            <Image src="/images/blogs/image19.jpeg" alt="Trap door for concealed ducts" width={1200} height={700} className="w-full h-auto" unoptimized />
+          <div className="w-full rounded-2xl overflow-hidden shadow-sm border border-brand-border/40 bg-white">
+            <Image src="/images/blogs/image19.jpeg" alt="Trap door for concealed ducts" width={1200} height={700} className="w-full h-auto max-h-[460px] object-contain" unoptimized />
           </div>
           <p>
             <strong className="font-bold text-primary">Trap door for concealed ducts:</strong> Ensure the concealed ducts have trap doors to avoid problems, such as ventilation and access for maintenance.
