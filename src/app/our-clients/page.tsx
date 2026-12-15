@@ -1,19 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { CheckCircle2 } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import ClientLogos from "@/components/ClientLogos";
 import Testimonials from "@/components/Testimonials";
-
-const clientCategories = [
-  { title: "Individual Home Buyers", desc: "Buyers purchasing apartments, villas, and independent houses — pre-handover and resale inspections." },
-  { title: "Real Estate Developers", desc: "Builders using Classic Solution for third-party quality audits and defect-free possession to reduce customer complaints." },
-  { title: "Banking & NBFC Institutions", desc: "Lenders requiring property condition reports for home loan disbursement and risk assessment." },
-  { title: "Real Estate Agents", desc: "Channel partners recommending Classic Solution to build trust and facilitate faster, dispute-free property transactions." },
-  { title: "NRI Investors", desc: "Non-resident Indians investing remotely in Indian real estate — requiring trustworthy independent eyes on the ground." },
-  { title: "Corporate & Commercial", desc: "Offices, retail spaces, warehouses, and corporate campuses requiring electrical and structural safety audits." },
-];
 
 export default function OurClientsPage() {
   return (
@@ -22,7 +12,7 @@ export default function OurClientsPage() {
         badge="Clients & Reviews"
         title="Trusted By Thousands"
         titleHighlight="Across India"
-        subtitle="From individual homebuyers to India's largest property portals — see who we serve, our strategic alliances, and verified reviews from clients across India."
+        subtitle="Read verified reviews from homeowners, investors, and corporate clients across India, and explore the companies that trust Classic Solution."
         breadcrumbs={[{ label: "Clients & Reviews" }]}
       />
 
@@ -44,28 +34,6 @@ export default function OurClientsPage() {
           {/* Client logo marquee */}
           <div className="bg-white rounded-3xl border border-brand-border/30 shadow-sm overflow-hidden">
             <ClientLogos />
-          </div>
-
-          {/* Who we serve */}
-          <div className="border-t border-brand-border/40 pt-14">
-            <div className="text-center max-w-2xl mx-auto mb-10">
-              <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">Client Segments</span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-primary mt-2">Who We Serve</h2>
-              <p className="text-brand-muted mt-3 text-xs sm:text-sm leading-relaxed font-light">
-                Our clients span the entire real estate ecosystem — buyers, sellers, lenders, developers, and investors.
-              </p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {clientCategories.map((cat, idx) => (
-                <div key={idx} className="bg-white border border-brand-border/30 p-6 rounded-2xl shadow-sm hover:border-secondary transition-all flex gap-3">
-                  <CheckCircle2 className="h-5 w-5 text-secondary shrink-0 mt-0.5" />
-                  <div>
-                    <h3 className="text-sm font-bold text-primary font-display mb-1.5">{cat.title}</h3>
-                    <p className="text-xs text-brand-muted leading-relaxed font-light">{cat.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
 
           {/* CTA */}
