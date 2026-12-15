@@ -16,8 +16,8 @@ export default function BlogsPage() {
         breadcrumbs={[{ label: "Blogs" }]}
       />
 
-      <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 mt-10">
-        <div className="bg-white border border-brand-border/40 rounded-3xl p-5 sm:p-10 shadow-sm flex flex-col gap-6 text-sm sm:text-base text-brand-text leading-relaxed font-light">
+      <article className="mx-auto max-w-5xl px-4 sm:px-8 lg:px-12 mt-10">
+        <div className="bg-white border border-brand-border/40 rounded-3xl p-5 sm:p-10 lg:p-12 shadow-sm flex flex-col gap-6 text-sm sm:text-base text-brand-text leading-relaxed font-light">
           {/* Featured Image 1 */}
           <div className="w-full rounded-2xl overflow-hidden border border-brand-border/30">
             <Image
