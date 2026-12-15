@@ -31,6 +31,7 @@ import {
   Award,
   Plus,
   Minus,
+  ImageIcon,
 } from "lucide-react";
 import PageHero from "@/components/PageHero";
 
@@ -299,17 +300,24 @@ export default function ServicesMoistureDamp() {
             {commonSigns.map((item) => (
               <div
                 key={item.title}
-                className="bg-brand-light border border-brand-border/40 rounded-2xl p-5 hover:border-secondary/50 transition-all flex flex-col gap-3"
+                className="bg-brand-light border border-brand-border/40 rounded-2xl overflow-hidden hover:border-secondary/50 transition-all flex flex-col"
               >
-                <div className="h-11 w-11 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center shrink-0">
-                  <item.icon className="h-5 w-5" />
+                {/* Image Box Space (16:10) */}
+                <div className="relative aspect-[16/10] w-full bg-neutral-100 border-b border-brand-border/40 flex flex-col items-center justify-center gap-1.5 text-brand-muted/70">
+                  <ImageIcon className="h-7 w-7 text-primary/30" />
+                  <span className="text-[11px] font-medium tracking-wide text-primary/40">
+                    Image Space
+                  </span>
                 </div>
-                <h3 className="text-sm sm:text-base font-bold text-primary font-display leading-snug">
-                  {item.title}
-                </h3>
-                <p className="text-xs text-brand-muted leading-relaxed font-light">
-                  {item.desc}
-                </p>
+
+                <div className="p-5 flex flex-col gap-2">
+                  <h3 className="text-sm sm:text-base font-bold text-primary font-display leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-brand-muted leading-relaxed font-light">
+                    {item.desc}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
@@ -345,17 +353,24 @@ export default function ServicesMoistureDamp() {
               {whyNotIgnore.map((item) => (
                 <div
                   key={item.title}
-                  className="bg-brand-light border border-brand-border/40 rounded-2xl p-6 flex flex-col gap-3"
+                  className="bg-brand-light border border-brand-border/40 rounded-2xl overflow-hidden flex flex-col"
                 >
-                  <div className="h-11 w-11 rounded-xl bg-primary text-white flex items-center justify-center shrink-0">
-                    <item.icon className="h-5 w-5 text-secondary" />
+                  {/* Image Box Space (16:10) */}
+                  <div className="relative aspect-[16/10] w-full bg-neutral-100 border-b border-brand-border/40 flex flex-col items-center justify-center gap-1.5">
+                    <ImageIcon className="h-7 w-7 text-primary/30" />
+                    <span className="text-[11px] font-medium tracking-wide text-primary/40">
+                      Image Space
+                    </span>
                   </div>
-                  <h3 className="text-sm sm:text-base font-bold text-primary font-display">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-brand-muted leading-relaxed font-light">
-                    {item.desc}
-                  </p>
+
+                  <div className="p-5 flex flex-col gap-2">
+                    <h3 className="text-sm sm:text-base font-bold text-primary font-display">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-brand-muted leading-relaxed font-light">
+                      {item.desc}
+                    </p>
+                  </div>
                 </div>
               ))}
             </div>
@@ -380,17 +395,24 @@ export default function ServicesMoistureDamp() {
             {possibleSources.map((src) => (
               <div
                 key={src.title}
-                className="bg-brand-light border border-brand-border/40 rounded-2xl p-5 hover:border-primary/40 transition-colors flex flex-col gap-2.5"
+                className="bg-brand-light border border-brand-border/40 rounded-2xl overflow-hidden hover:border-primary/40 transition-colors flex flex-col"
               >
-                <div className="h-10 w-10 rounded-xl bg-white border border-brand-border/50 text-secondary flex items-center justify-center shrink-0">
-                  <src.icon className="h-5 w-5" />
+                {/* Image Box Space (4:3) */}
+                <div className="relative aspect-[4/3] w-full bg-neutral-100 border-b border-brand-border/40 flex flex-col items-center justify-center gap-1.5">
+                  <ImageIcon className="h-6 w-6 text-primary/30" />
+                  <span className="text-[11px] font-medium tracking-wide text-primary/40">
+                    Image Space
+                  </span>
                 </div>
-                <h3 className="text-sm font-bold text-primary font-display leading-snug">
-                  {src.title}
-                </h3>
-                <p className="text-xs text-brand-muted leading-relaxed font-light">
-                  {src.desc}
-                </p>
+
+                <div className="p-4 sm:p-5 flex flex-col gap-2">
+                  <h3 className="text-sm font-bold text-primary font-display leading-snug">
+                    {src.title}
+                  </h3>
+                  <p className="text-xs text-brand-muted leading-relaxed font-light">
+                    {src.desc}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
@@ -459,17 +481,24 @@ export default function ServicesMoistureDamp() {
             {deliverables.map((item) => (
               <div
                 key={item.title}
-                className="bg-brand-light border border-brand-border/40 rounded-2xl p-5 flex flex-col gap-3"
+                className="bg-brand-light border border-brand-border/40 rounded-2xl overflow-hidden flex flex-col"
               >
-                <div className="h-11 w-11 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center shrink-0">
-                  <item.icon className="h-5 w-5" />
+                {/* Image Box Space (4:3) */}
+                <div className="relative aspect-[4/3] w-full bg-neutral-100 border-b border-brand-border/40 flex flex-col items-center justify-center gap-1.5">
+                  <ImageIcon className="h-6 w-6 text-primary/30" />
+                  <span className="text-[11px] font-medium tracking-wide text-primary/40">
+                    Image Space
+                  </span>
                 </div>
-                <h3 className="text-sm sm:text-base font-bold text-primary font-display">
-                  {item.title}
-                </h3>
-                <p className="text-xs text-brand-muted leading-relaxed font-light">
-                  {item.desc}
-                </p>
+
+                <div className="p-5 flex flex-col gap-2">
+                  <h3 className="text-sm sm:text-base font-bold text-primary font-display">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-brand-muted leading-relaxed font-light">
+                    {item.desc}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
