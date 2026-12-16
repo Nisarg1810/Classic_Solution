@@ -176,6 +176,10 @@ const deliverables = [
   },
   {
     icon: ClipboardCheck,
+ 
+ 
+ 
+ 
     title: "Documented Findings",
     desc: "A structured professional inspection report.",
   },
