@@ -7,20 +7,17 @@ const featuredVideos = [
   {
     id: "sr8zlkYuG0o",
     title: "Find out the root cause of seepage leakage in your home.",
-    thumbnail: "https://img.youtube.com/vi/sr8zlkYuG0o/maxresdefault.jpg",
-    imageClass: "scale-[1.15] group-hover:scale-[1.22]",
+    thumbnail: "/images/videos/video-1.jpg",
   },
   {
     id: "vmjodzFsE-U",
     title: "Co-Sponsor in Rajkot Builders Association — Huge Success & Appreciation",
-    thumbnail: "https://img.youtube.com/vi/vmjodzFsE-U/sddefault.jpg",
-    imageClass: "scale-[1.36] group-hover:scale-[1.43]",
+    thumbnail: "/images/videos/video-2.jpg",
   },
   {
     id: "mXJv8BgNzko",
     title: "Hidden Water Leakage?",
-    thumbnail: "https://img.youtube.com/vi/mXJv8BgNzko/maxresdefault.jpg",
-    imageClass: "group-hover:scale-105",
+    thumbnail: "/images/videos/video-3.jpg",
   },
 ];
 
@@ -57,7 +54,7 @@ export default function FeaturedVideos() {
                 <img
                   src={video.thumbnail}
                   alt={video.title}
-                  className={`w-full h-full object-cover transition-transform duration-500 ${video.imageClass}`}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 {/* Dark overlay on hover */}
                 <div className="absolute inset-0 bg-black/20 group-hover:bg-black/35 transition-all duration-300" />
