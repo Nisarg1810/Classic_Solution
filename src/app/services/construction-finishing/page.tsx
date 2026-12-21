@@ -25,14 +25,6 @@ const developerBenefits = [
   "We maintain strict confidentiality and report only to the persons instructed by the real estate developers / promoters."
 ];
 
-const inspectionImages = [
-  { src: "/images/services/7/image 86.png", alt: "Electrical distribution panel inspection scan" },
-  { src: "/images/services/7/image 90.png", alt: "Circuit breaker terminal board thermal audit" },
-  { src: "/images/services/7/image 88.png", alt: "Large transformer thermal load inspection" },
-  { src: "/images/services/7/image 89.png", alt: "HV insulator station connection scan" },
-  { src: "/images/services/7/image 87.png", alt: "High voltage power line substation thermal scan" }
-];
-
 export default function ServicesConstructionFinishing() {
   return (
     <div className="relative w-full bg-brand-light min-h-screen pb-20">
@@ -62,59 +54,16 @@ export default function ServicesConstructionFinishing() {
           </Link>
         </div>
 
-        {/* Feature Gallery Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
-          {/* Main Large Image */}
-          <div className="relative aspect-[4/3] md:aspect-auto md:h-full min-h-[300px] rounded-3xl overflow-hidden border border-brand-border/20 shadow-premium bg-white group hover:scale-[1.01] transition-all duration-300">
-            <Image
-              src="/images/services/7/image 86.png"
-              alt="Electrical distribution panel inspection scan"
-              fill
-              className="object-cover"
-              priority
-              unoptimized
-            />
-          </div>
-
-          {/* 2x2 Grid for other 4 images */}
-          <div className="grid grid-cols-2 gap-4 animate-fade-in">
-            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-brand-border/20 shadow-sm bg-white group hover:scale-[1.02] transition-all duration-300">
-              <Image
-                src="/images/services/7/image 90.png"
-                alt="Circuit breaker terminal board thermal audit"
-                fill
-                className="object-cover"
-                unoptimized
-              />
-            </div>
-            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-brand-border/20 shadow-sm bg-white group hover:scale-[1.02] transition-all duration-300">
-              <Image
-                src="/images/services/7/image 88.png"
-                alt="Large transformer thermal load inspection"
-                fill
-                className="object-cover"
-                unoptimized
-              />
-            </div>
-            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-brand-border/20 shadow-sm bg-white group hover:scale-[1.02] transition-all duration-300">
-              <Image
-                src="/images/services/7/image 89.png"
-                alt="HV insulator station connection scan"
-                fill
-                className="object-cover"
-                unoptimized
-              />
-            </div>
-            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-brand-border/20 shadow-sm bg-white group hover:scale-[1.02] transition-all duration-300">
-              <Image
-                src="/images/services/7/image 87.png"
-                alt="High voltage power line substation thermal scan"
-                fill
-                className="object-cover"
-                unoptimized
-              />
-            </div>
-          </div>
+        {/* Single Featured Image */}
+        <div className="relative aspect-[16/9] max-h-[520px] w-full rounded-3xl overflow-hidden border border-brand-border/20 shadow-premium bg-white mb-10">
+          <Image
+            src="/images/case-study/latest-update-cover.jpg"
+            alt="Construction Finishing Inspection for Real Estate Developers"
+            fill
+            className="object-cover"
+            priority
+            unoptimized
+          />
         </div>
 
         {/* 1. Value Added Services: The Inspection Process */}
