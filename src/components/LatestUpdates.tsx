@@ -19,10 +19,11 @@ const categories = [
   },
   {
     label: "News",
-    date: "November 25, 2020",
-    image: "https://macj-abuyerschoice.com/wp-content/uploads/2020/11/Certificate-of-Recognition-Startup-India.jpg",
+    date: "October 23, 2026",
+    image: "/images/startup-india-certificate.png",
     title: "Certificate of Recognition - Startup India",
-    href: "/news",
+    href: null as string | null,
+    isCertificate: true,
   },
 ];
 
@@ -31,21 +32,19 @@ export default function LatestUpdates() {
     <section className="py-14 sm:py-20 bg-[#f5f5f5] px-4 sm:px-10 lg:px-20 border-t border-neutral-200">
       <div className="mx-auto max-w-5xl">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
-          {categories.map((cat) => (
-            <div key={cat.label} className="flex flex-col gap-3">
-              {/* Category Label */}
-              <h3 className="text-base font-bold text-[#333333] font-display">
-                {cat.label}
-              </h3>
-
-              {/* Card */}
-              <Link href={cat.href} className="flex flex-col bg-white border border-neutral-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow group">
+          {categories.map((cat) => {
+            const cardContent = (
+              <>
                 {/* Image + Date Badge */}
-                <div className="relative overflow-hidden">
+                <div className="relative overflow-hidden bg-white">
                   <img
                     src={cat.image}
                     alt={cat.title}
-                    className="w-full aspect-[16/10] object-cover transition-transform duration-500 group-hover:scale-105"
+                    className={`w-full aspect-[16/10] ${
+                      "isCertificate" in cat && cat.isCertificate
+                        ? "object-contain p-1"
+                        : "object-cover transition-transform duration-500 group-hover:scale-105"
+                    }`}
                   />
                   {/* Red date badge */}
                   <span className="absolute bottom-0 left-0 bg-secondary text-white text-[11px] font-semibold px-3 py-1 leading-tight">
@@ -55,13 +54,40 @@ export default function LatestUpdates() {
 
                 {/* Title */}
                 <div className="p-4">
-                  <p className="text-[13px] font-semibold text-[#333333] leading-snug group-hover:text-secondary transition-colors">
+                  <p
+                    className={`text-[13px] font-semibold text-[#333333] leading-snug ${
+                      cat.href ? "group-hover:text-secondary transition-colors" : ""
+                    }`}
+                  >
                     {cat.title}
                   </p>
                 </div>
-              </Link>
-            </div>
-          ))}
+              </>
+            );
+
+            return (
+              <div key={cat.label} className="flex flex-col gap-3">
+                {/* Category Label */}
+                <h3 className="text-base font-bold text-[#333333] font-display">
+                  {cat.label}
+                </h3>
+
+                {/* Card */}
+                {cat.href ? (
+                  <Link
+                    href={cat.href}
+                    className="flex flex-col bg-white border border-neutral-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow group"
+                  >
+                    {cardContent}
+                  </Link>
+                ) : (
+                  <div className="flex flex-col bg-white border border-neutral-200 overflow-hidden shadow-sm">
+                    {cardContent}
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
