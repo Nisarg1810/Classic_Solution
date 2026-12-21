@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Plus, X } from "lucide-react";
 
 interface UpdateItem {
@@ -8,6 +9,7 @@ interface UpdateItem {
   date: string;
   image: string;
   title: string;
+  href?: string;
   isCertificate?: boolean;
 }
 
@@ -17,12 +19,14 @@ const categories: UpdateItem[] = [
     date: "February 12, 2026",
     image: "/images/blogs/image1.jpeg",
     title: "Protect Your Home from Unwanted Damage & Costly Repairs",
+    href: "/blogs",
   },
   {
     label: "Case Studies",
     date: "February 9, 2026",
     image: "/images/case-study/latest-update-cover.jpg",
     title: "Complex Damp / Seepage Problem - Simple, Long Term, Least Destructive & Low Cost Solution",
+    href: "/case-studies",
   },
   {
     label: "News",
@@ -40,31 +44,31 @@ export default function LatestUpdates() {
     <section className="py-14 sm:py-20 bg-[#f5f5f5] px-4 sm:px-10 lg:px-20 border-t border-neutral-200">
       <div className="mx-auto max-w-5xl">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
-          {categories.map((cat) => (
-            <div key={cat.label} className="flex flex-col gap-3">
-              {/* Category Label */}
-              <h3 className="text-base font-bold text-[#333333] font-display">
-                {cat.label}
-              </h3>
-
-              {/* Non-clickable Card */}
-              <div className="flex flex-col bg-white border border-neutral-200 overflow-hidden shadow-sm">
+          {categories.map((cat) => {
+            const cardInner = (
+              <>
                 {/* Image + Date Badge + Zoom (+) Button */}
                 <div className="relative overflow-hidden bg-white">
                   <img
                     src={cat.image}
                     alt={cat.title}
                     className={`w-full aspect-[16/10] ${
-                      cat.isCertificate ? "object-contain p-1" : "object-cover"
+                      cat.isCertificate
+                        ? "object-contain p-1"
+                        : "object-cover transition-transform duration-500 group-hover:scale-105"
                     }`}
                   />
 
                   {/* + Button to view image bigger */}
                   <button
                     type="button"
-                    onClick={() => setSelectedItem(cat)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setSelectedItem(cat);
+                    }}
                     aria-label={`Enlarge ${cat.label} image`}
-                    className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-primary/85 hover:bg-secondary text-white flex items-center justify-center shadow-md transition-colors cursor-pointer"
+                    className="absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full bg-primary/85 hover:bg-secondary text-white flex items-center justify-center shadow-md transition-colors cursor-pointer"
                   >
                     <Plus className="h-4 w-4" />
                   </button>
@@ -77,13 +81,40 @@ export default function LatestUpdates() {
 
                 {/* Title */}
                 <div className="p-4">
-                  <p className="text-[13px] font-semibold text-[#333333] leading-snug">
+                  <p
+                    className={`text-[13px] font-semibold text-[#333333] leading-snug ${
+                      cat.href ? "group-hover:text-secondary transition-colors" : ""
+                    }`}
+                  >
                     {cat.title}
                   </p>
                 </div>
+              </>
+            );
+
+            return (
+              <div key={cat.label} className="flex flex-col gap-3">
+                {/* Category Label */}
+                <h3 className="text-base font-bold text-[#333333] font-display">
+                  {cat.label}
+                </h3>
+
+                {/* Card */}
+                {cat.href ? (
+                  <Link
+                    href={cat.href}
+                    className="flex flex-col bg-white border border-neutral-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow group"
+                  >
+                    {cardInner}
+                  </Link>
+                ) : (
+                  <div className="flex flex-col bg-white border border-neutral-200 overflow-hidden shadow-sm">
+                    {cardInner}
+                  </div>
+                )}
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
