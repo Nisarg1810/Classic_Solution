@@ -10,7 +10,7 @@ interface UpdateItem {
   image: string;
   title: string;
   href?: string;
-  isCertificate?: boolean;
+  fitContain?: boolean;
 }
 
 const categories: UpdateItem[] = [
@@ -27,13 +27,14 @@ const categories: UpdateItem[] = [
     image: "/images/case-study/cover-banner.png",
     title: "Complex Damp / Seepage Problem - Simple, Long Term, Least Destructive & Low Cost Solution",
     href: "/case-studies",
+    fitContain: true,
   },
   {
     label: "News",
     date: "October 23, 2026",
     image: "/images/startup-india-certificate.png",
     title: "Certificate of Recognition - Startup India",
-    isCertificate: true,
+    fitContain: true,
   },
 ];
 
@@ -53,7 +54,7 @@ export default function LatestUpdates() {
                     src={cat.image}
                     alt={cat.title}
                     className={`w-full aspect-[16/10] ${
-                      cat.isCertificate
+                      cat.fitContain
                         ? "object-contain p-1"
                         : "object-cover transition-transform duration-500 group-hover:scale-105"
                     }`}
