@@ -24,7 +24,7 @@ const categories: UpdateItem[] = [
   {
     label: "Case Studies",
     date: "February 9, 2026",
-    image: "/images/case-study/latest-update-cover.jpg",
+    image: "/images/case-study/cover-banner.png",
     title: "Complex Damp / Seepage Problem - Simple, Long Term, Least Destructive & Low Cost Solution",
     href: "/case-studies",
   },
