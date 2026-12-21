@@ -31,7 +31,6 @@ import {
   Award,
   Plus,
   Minus,
-  ImageIcon,
 } from "lucide-react";
 import PageHero from "@/components/PageHero";
 
@@ -48,31 +47,37 @@ const commonSigns = [
     icon: Droplets,
     title: "Damp Patches, Peeling or Recurring Damp",
     desc: "Dark patches, peeling paint, damaged plaster or recurring damp.",
+    image: "/images/moisture/sign-damp-patches.png",
   },
   {
     icon: CloudRain,
     title: "Ceiling Seepage or Dripping",
     desc: "Water stains, dampness or active dripping.",
+    image: "/images/moisture/sign-ceiling-seepage.png",
   },
   {
     icon: Bath,
     title: "Bathroom, Kitchen or Wet-Area Leakage",
     desc: "Seepage or moisture around wet areas.",
+    image: "/images/moisture/sign-wet-area-leakage.png",
   },
   {
     icon: Building2,
     title: "External Wall, Facade or Window Seepage",
     desc: "Damp around external walls, facades, windows or openings.",
+    image: "/images/moisture/sign-external-facade.png",
   },
   {
     icon: AlertTriangle,
     title: "Mould, Discolouration or Musty Odour",
     desc: "Black / greenish spots, discolouration or unexplained damp smell.",
+    image: "/images/moisture/sign-mould-odour.png",
   },
   {
     icon: Bug,
     title: "Termite Activity",
     desc: "Termite presence or damage that may be associated with persistent moisture.",
+    image: "/images/moisture/sign-termite-activity.png",
   },
 ];
 
@@ -81,16 +86,19 @@ const whyNotIgnore = [
     icon: Paintbrush,
     title: "Damage to Property & Finishes",
     desc: "Persistent moisture can damage paint, plaster, woodwork, cabinetry and other building finishes.",
+    image: "/images/moisture/why-property-damage.png",
   },
   {
     icon: Zap,
     title: "Electrical & Mechanical Problems",
     desc: "Moisture can damage electrical and mechanical systems, causing malfunction & safety concerns.",
+    image: "/images/moisture/why-electrical-problems.png",
   },
   {
     icon: Wind,
     title: "Impact on Indoor Air & Human Health",
     desc: "Persistent dampness and mould can affect the indoor environment and are associated with respiratory symptoms, allergies and asthma.",
+    image: "/images/moisture/why-health-impact.png",
   },
 ];
 
@@ -99,41 +107,49 @@ const possibleSources = [
     icon: Wrench,
     title: "Plumbing Leakage",
     desc: "Concealed pipes, joints, fittings or drain lines.",
+    image: "/images/moisture/source-plumbing.png",
   },
   {
     icon: Bath,
     title: "Bathrooms, Kitchens & Wet Areas",
     desc: "Waterproofing, tile joints, floor traps or plumbing connections.",
+    image: "/images/moisture/source-wet-areas.png",
   },
   {
     icon: Layers,
     title: "External Walls & Facades",
     desc: "Cracks, joints, porous surfaces or failed sealants.",
+    image: "/images/moisture/source-external-walls.png",
   },
   {
     icon: AppWindow,
     title: "Windows & Openings",
     desc: "Gaps around frames, sill joints or external sealing.",
+    image: "/images/moisture/source-windows.png",
   },
   {
     icon: Umbrella,
     title: "Terraces, Roofs & Balconies",
     desc: "Waterproofing failure, drainage or surface defects.",
+    image: "/images/moisture/source-terraces.png",
   },
   {
     icon: GitBranch,
     title: "Shafts, Ducts & Concealed Services",
     desc: "Water movement through concealed service routes.",
+    image: "/images/moisture/source-shafts.png",
   },
   {
     icon: Fan,
     title: "AC Installations & Drain Lines",
     desc: "Condensate leakage, blocked drains or inadequate insulation.",
+    image: "/images/moisture/source-ac-drains.png",
   },
   {
     icon: Wind,
     title: "Ventilation / High Humidity",
     desc: "Poor air movement, humidity or condensation-related moisture.",
+    image: "/images/moisture/source-ventilation.png",
   },
 ];
 
@@ -163,25 +179,25 @@ const deliverables = [
     icon: Compass,
     title: "Source / Probable Pathway",
     desc: "Identification of the source or likely moisture pathway to the level supported by the evidence.",
+    image: "/images/moisture/deliverable-pathway.png",
   },
   {
     icon: Camera,
     title: "Relevant Evidence",
     desc: "Photographs, moisture readings, thermal images and site observations where applicable.",
+    image: "/images/moisture/deliverable-evidence.png",
   },
   {
     icon: CheckCircle2,
     title: "Corrective Direction",
     desc: "Clear guidance on areas requiring repair, further investigation, specialist attention or monitoring.",
+    image: "/images/moisture/deliverable-direction.png",
   },
   {
     icon: ClipboardCheck,
- 
- 
- 
- 
     title: "Documented Findings",
     desc: "A structured professional inspection report.",
+    image: "/images/moisture/deliverable-findings.png",
   },
 ];
 
@@ -304,14 +320,17 @@ export default function ServicesMoistureDamp() {
             {commonSigns.map((item) => (
               <div
                 key={item.title}
-                className="bg-brand-light border border-brand-border/40 rounded-2xl overflow-hidden hover:border-secondary/50 transition-all flex flex-col"
+                className="bg-brand-light border border-brand-border/40 rounded-2xl overflow-hidden hover:border-secondary/50 transition-all flex flex-col group"
               >
-                {/* Image Box Space (16:10) */}
-                <div className="relative aspect-[16/10] w-full bg-neutral-100 border-b border-brand-border/40 flex flex-col items-center justify-center gap-1.5 text-brand-muted/70">
-                  <ImageIcon className="h-7 w-7 text-primary/30" />
-                  <span className="text-[11px] font-medium tracking-wide text-primary/40">
-                    Image Space
-                  </span>
+                <div className="relative aspect-[16/10] w-full bg-neutral-100 border-b border-brand-border/40 overflow-hidden">
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    unoptimized
+                  />
                 </div>
 
                 <div className="p-5 flex flex-col gap-2">
@@ -357,14 +376,17 @@ export default function ServicesMoistureDamp() {
               {whyNotIgnore.map((item) => (
                 <div
                   key={item.title}
-                  className="bg-brand-light border border-brand-border/40 rounded-2xl overflow-hidden flex flex-col"
+                  className="bg-brand-light border border-brand-border/40 rounded-2xl overflow-hidden flex flex-col group"
                 >
-                  {/* Image Box Space (16:10) */}
-                  <div className="relative aspect-[16/10] w-full bg-neutral-100 border-b border-brand-border/40 flex flex-col items-center justify-center gap-1.5">
-                    <ImageIcon className="h-7 w-7 text-primary/30" />
-                    <span className="text-[11px] font-medium tracking-wide text-primary/40">
-                      Image Space
-                    </span>
+                  <div className="relative aspect-[16/10] w-full bg-neutral-100 border-b border-brand-border/40 overflow-hidden">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      unoptimized
+                    />
                   </div>
 
                   <div className="p-5 flex flex-col gap-2">
@@ -399,14 +421,17 @@ export default function ServicesMoistureDamp() {
             {possibleSources.map((src) => (
               <div
                 key={src.title}
-                className="bg-brand-light border border-brand-border/40 rounded-2xl overflow-hidden hover:border-primary/40 transition-colors flex flex-col"
+                className="bg-brand-light border border-brand-border/40 rounded-2xl overflow-hidden hover:border-primary/40 transition-colors flex flex-col group"
               >
-                {/* Image Box Space (4:3) */}
-                <div className="relative aspect-[4/3] w-full bg-neutral-100 border-b border-brand-border/40 flex flex-col items-center justify-center gap-1.5">
-                  <ImageIcon className="h-6 w-6 text-primary/30" />
-                  <span className="text-[11px] font-medium tracking-wide text-primary/40">
-                    Image Space
-                  </span>
+                <div className="relative aspect-[4/3] w-full bg-neutral-100 border-b border-brand-border/40 overflow-hidden">
+                  <Image
+                    src={src.image}
+                    alt={src.title}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    unoptimized
+                  />
                 </div>
 
                 <div className="p-4 sm:p-5 flex flex-col gap-2">
@@ -485,14 +510,17 @@ export default function ServicesMoistureDamp() {
             {deliverables.map((item) => (
               <div
                 key={item.title}
-                className="bg-brand-light border border-brand-border/40 rounded-2xl overflow-hidden flex flex-col"
+                className="bg-brand-light border border-brand-border/40 rounded-2xl overflow-hidden flex flex-col group"
               >
-                {/* Image Box Space (4:3) */}
-                <div className="relative aspect-[4/3] w-full bg-neutral-100 border-b border-brand-border/40 flex flex-col items-center justify-center gap-1.5">
-                  <ImageIcon className="h-6 w-6 text-primary/30" />
-                  <span className="text-[11px] font-medium tracking-wide text-primary/40">
-                    Image Space
-                  </span>
+                <div className="relative aspect-[4/3] w-full bg-neutral-100 border-b border-brand-border/40 overflow-hidden">
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    unoptimized
+                  />
                 </div>
 
                 <div className="p-5 flex flex-col gap-2">
