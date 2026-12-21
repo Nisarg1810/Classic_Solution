@@ -14,13 +14,13 @@ interface UpdateItem {
 const categories: UpdateItem[] = [
   {
     label: "Blogs",
-    date: "February 12, 2022",
+    date: "February 12, 2026",
     image: "/images/blogs/image1.jpeg",
     title: "Protect Your Home from Unwanted Damage & Costly Repairs",
   },
   {
     label: "Case Studies",
-    date: "February 9, 2019",
+    date: "February 9, 2026",
     image: "/images/case-study/latest-update-cover.jpg",
     title: "Complex Damp / Seepage Problem - Simple, Long Term, Least Destructive & Low Cost Solution",
   },
