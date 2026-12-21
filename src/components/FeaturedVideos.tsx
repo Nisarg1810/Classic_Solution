@@ -20,6 +20,7 @@ const featuredVideos = [
 
 export default function FeaturedVideos() {
   const [activeVideo, setActiveVideo] = useState<string | null>(null);
+  const [fallbackVideos, setFallbackVideos] = useState<Record<string, boolean>>({});
 
   return (
     <section className="relative py-14 sm:py-20 overflow-hidden">
@@ -45,13 +46,26 @@ export default function FeaturedVideos() {
             <div key={video.id} className="flex flex-col gap-3 group">
               {/* Thumbnail */}
               <div
-                className="relative aspect-video overflow-hidden cursor-pointer rounded-sm shadow-lg ring-0 hover:ring-2 hover:ring-white/50 transition-all duration-300"
+                className="relative aspect-video overflow-hidden cursor-pointer rounded-sm shadow-lg ring-0 hover:ring-2 hover:ring-white/50 transition-all duration-300 bg-black"
                 onClick={() => setActiveVideo(video.id)}
               >
                 <img
-                  src={`https://img.youtube.com/vi/${video.id}/hqdefault.jpg`}
+                  src={
+                    fallbackVideos[video.id]
+                      ? `https://img.youtube.com/vi/${video.id}/sddefault.jpg`
+                      : `https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`
+                  }
                   alt={video.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  onError={() =>
+                    setFallbackVideos((prev) =>
+                      prev[video.id] ? prev : { ...prev, [video.id]: true }
+                    )
+                  }
+                  className={`w-full h-full object-cover transition-transform duration-500 ${
+                    fallbackVideos[video.id]
+                      ? "scale-[1.35] group-hover:scale-[1.42]"
+                      : "group-hover:scale-105"
+                  }`}
                 />
                 {/* Dark overlay on hover */}
                 <div className="absolute inset-0 bg-black/20 group-hover:bg-black/35 transition-all duration-300" />
