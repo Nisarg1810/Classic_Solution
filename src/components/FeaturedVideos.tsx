@@ -7,20 +7,25 @@ const featuredVideos = [
   {
     id: "sr8zlkYuG0o",
     title: "Find out the root cause of seepage leakage in your home.",
+    thumbnail: "https://img.youtube.com/vi/sr8zlkYuG0o/maxresdefault.jpg",
+    imageClass: "scale-[1.15] group-hover:scale-[1.22]",
   },
   {
     id: "vmjodzFsE-U",
     title: "Co-Sponsor in Rajkot Builders Association — Huge Success & Appreciation",
+    thumbnail: "https://img.youtube.com/vi/vmjodzFsE-U/sddefault.jpg",
+    imageClass: "scale-[1.36] group-hover:scale-[1.43]",
   },
   {
     id: "mXJv8BgNzko",
     title: "Hidden Water Leakage?",
+    thumbnail: "https://img.youtube.com/vi/mXJv8BgNzko/maxresdefault.jpg",
+    imageClass: "group-hover:scale-105",
   },
 ];
 
 export default function FeaturedVideos() {
   const [activeVideo, setActiveVideo] = useState<string | null>(null);
-  const [fallbackVideos, setFallbackVideos] = useState<Record<string, boolean>>({});
 
   return (
     <section className="relative py-14 sm:py-20 overflow-hidden">
@@ -50,27 +55,14 @@ export default function FeaturedVideos() {
                 onClick={() => setActiveVideo(video.id)}
               >
                 <img
-                  src={
-                    fallbackVideos[video.id]
-                      ? `https://img.youtube.com/vi/${video.id}/sddefault.jpg`
-                      : `https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`
-                  }
+                  src={video.thumbnail}
                   alt={video.title}
-                  onError={() =>
-                    setFallbackVideos((prev) =>
-                      prev[video.id] ? prev : { ...prev, [video.id]: true }
-                    )
-                  }
-                  className={`w-full h-full object-cover transition-transform duration-500 ${
-                    fallbackVideos[video.id]
-                      ? "scale-[1.35] group-hover:scale-[1.42]"
-                      : "group-hover:scale-105"
-                  }`}
+                  className={`w-full h-full object-cover transition-transform duration-500 ${video.imageClass}`}
                 />
                 {/* Dark overlay on hover */}
                 <div className="absolute inset-0 bg-black/20 group-hover:bg-black/35 transition-all duration-300" />
 
-                {/* Play Button � always visible on all cards */}
+                {/* Play Button — always visible on all cards */}
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="h-14 w-14 rounded-full bg-secondary/90 hover:bg-secondary flex items-center justify-center shadow-xl transition-all duration-200 hover:scale-110">
                     <Play className="h-6 w-6 text-white fill-white ml-0.5" />
