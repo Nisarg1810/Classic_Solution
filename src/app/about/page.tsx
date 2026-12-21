@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { CheckCircle2, Building2, Layers, ShieldCheck, ArrowRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
 
@@ -54,6 +55,20 @@ export default function AboutPage() {
 
       {/* -- 1. ABOUT & WHY CHOOSE CLASSIC SOLUTION -- */}
       <section className="py-12 sm:py-20 bg-brand-light px-4 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-5xl mb-10 sm:mb-12">
+          <div className="w-full rounded-3xl overflow-hidden shadow-premium border border-brand-border/40 bg-white">
+            <Image
+              src="/images/about-overview-banner.png"
+              alt="Classic Solution — Professional Home & Property Inspection Services"
+              width={1600}
+              height={900}
+              className="w-full h-auto"
+              priority
+              unoptimized
+            />
+          </div>
+        </div>
+
         <div className="mx-auto max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 items-start">
           <div className="flex flex-col gap-5">
             <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">
