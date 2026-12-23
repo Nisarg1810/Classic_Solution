@@ -32,6 +32,10 @@ const clientLogos: ClientLogo[] = [
     name: "B. T. Savani Kidney Hospital",
     src: "/images/clients/bt-savani-hospital.png",
   },
+  {
+    name: "DMart",
+    src: "/images/clients/dmart.jpg",
+  },
 ];
 
 export default function ClientLogos() {
