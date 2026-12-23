@@ -118,7 +118,7 @@ export default function ContactPage() {
                 Secure Your Property Value Today
               </h2>
               <p className="text-sm sm:text-base text-brand-muted leading-relaxed font-light mt-3">
-                Don't sign key-handover checklists without checking structural, electrical, and plumbing safety. We provide certified digital checkup reports within 24-48 hours.
+                Don't sign key-handover checklists without checking structural, electrical, and plumbing safety. We provide certified digital checkup reports.
               </p>
             </div>
 
@@ -144,8 +144,8 @@ export default function ContactPage() {
                 Corporate Head Office
               </h3>
               <div className="w-full rounded-2xl overflow-hidden border border-brand-border/30 shadow-premium">
-                  <iframe
-                    src="https://www.google.com/maps?q=Raj%20Palace,%20Hari%20Nagar,%20Rajkot,%20Gujarat%203600005,%20India&output=embed"
+                <iframe
+                  src="https://www.google.com/maps?q=Raj%20Palace,%20Hari%20Nagar,%20Rajkot,%20Gujarat%203600005,%20India&output=embed"
                   width="100%"
                   height="280"
                   style={{ border: 0 }}
