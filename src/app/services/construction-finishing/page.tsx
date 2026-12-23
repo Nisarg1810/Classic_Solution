@@ -55,12 +55,12 @@ export default function ServicesConstructionFinishing() {
         </div>
 
         {/* Single Featured Image */}
-        <div className="relative aspect-[16/9] max-h-[520px] w-full rounded-3xl overflow-hidden border border-brand-border/20 shadow-premium bg-white mb-10">
+        <div className="relative aspect-[16/9] w-full rounded-3xl overflow-hidden border border-brand-border/20 shadow-premium bg-white mb-10">
           <Image
-            src="/images/case-study/latest-update-cover.jpg"
-            alt="Construction Finishing Inspection for Real Estate Developers"
+            src="/images/services/7/construction-finishing-main.png"
+            alt="Construction Finishing Inspection — Building or Home Inspection before Buying"
             fill
-            className="object-cover"
+            className="object-contain"
             priority
             unoptimized
           />
