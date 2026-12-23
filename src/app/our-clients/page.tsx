@@ -3,7 +3,7 @@
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import ClientLogos from "@/components/ClientLogos";
-import Testimonials from "@/components/Testimonials";
+import Testimonials, { TestimonialsCertificates } from "@/components/Testimonials";
 
 export default function OurClientsPage() {
   return (
@@ -19,7 +19,7 @@ export default function OurClientsPage() {
       <section className="py-14 sm:py-20 bg-brand-light px-4 sm:px-8 lg:px-12">
         <div className="mx-auto max-w-5xl flex flex-col gap-16">
 
-          {/* Testimonials (Horizontal Carousel) */}
+          {/* 1. Client Reviews (Horizontal Carousel) */}
           <div id="reviews" className="scroll-mt-28">
             <div className="text-center max-w-2xl mx-auto mb-6">
               <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">Client Reviews</span>
@@ -28,10 +28,22 @@ export default function OurClientsPage() {
                 Real feedback from homeowners, builders, and developers who verified property quality through our inspections.
               </p>
             </div>
-            <Testimonials />
+            <Testimonials showCertificates={false} />
           </div>
 
-          {/* Client logo marquee */}
+          {/* 2. Client Testimonials (Appreciation Certificates) */}
+          <div id="testimonials" className="scroll-mt-28">
+            <div className="text-center max-w-2xl mx-auto mb-8">
+              <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">Testimonials &amp; Recognition</span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-primary mt-2">Certificates of Appreciation</h2>
+              <p className="text-brand-muted mt-3 text-xs sm:text-sm leading-relaxed font-light">
+                Official appreciation letters and testimonials issued by hospitals, trusts, developers, and property owners.
+              </p>
+            </div>
+            <TestimonialsCertificates />
+          </div>
+
+          {/* 3. Client logo marquee */}
           <div className="bg-white rounded-3xl border border-brand-border/30 shadow-sm overflow-hidden">
             <ClientLogos />
           </div>

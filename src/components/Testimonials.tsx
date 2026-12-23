@@ -122,17 +122,97 @@ function getInitials(name: string): string {
     .join("");
 }
 
-export default function Testimonials() {
-  const [selectedCert, setSelectedCert] = useState<Testimonial | null>(null);
-
+function CertificateModal({
+  selectedCert,
+  onClose,
+}: {
+  selectedCert: Testimonial | null;
+  onClose: () => void;
+}) {
   useEffect(() => {
     if (!selectedCert) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedCert(null);
+      if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [selectedCert]);
+  }, [selectedCert, onClose]);
+
+  if (!selectedCert) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Certificate of Appreciation from ${selectedCert.name}`}
+    >
+      <div
+        className="relative w-full max-w-3xl max-h-[90vh] bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-brand-border/30 bg-brand-light">
+          <div className="min-w-0">
+            <h3 className="text-sm sm:text-base font-bold text-primary font-display truncate">
+              {selectedCert.name} — {selectedCert.role}
+            </h3>
+            <p className="text-xs text-brand-muted truncate">
+              {selectedCert.location} ({selectedCert.date})
+            </p>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <a
+              href={selectedCert.certificateUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-brand-border/50 text-primary hover:text-secondary transition-colors"
+            >
+              <span>Open</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+            <button
+              type="button"
+              onClick={onClose}
+              className="p-1.5 rounded-lg text-brand-muted hover:text-primary hover:bg-white transition-colors cursor-pointer"
+              aria-label="Close certificate preview"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+        </div>
+
+        <div className="flex-1 overflow-auto bg-neutral-100 p-4 flex items-center justify-center min-h-[60vh]">
+          {selectedCert.certificateType === "image" ? (
+            <div className="relative w-full flex justify-center">
+              <Image
+                src={selectedCert.certificateUrl}
+                alt={`Certificate of Appreciation from ${selectedCert.name}`}
+                width={1200}
+                height={1600}
+                className="max-h-[75vh] w-auto object-contain rounded-lg shadow-md bg-white"
+                unoptimized
+              />
+            </div>
+          ) : (
+            <iframe
+              src={selectedCert.certificateUrl}
+              title={`Certificate of Appreciation from ${selectedCert.name}`}
+              className="w-full h-[75vh] rounded-lg border border-brand-border/30 bg-white"
+            />
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function Testimonials({
+  showCertificates = true,
+}: {
+  showCertificates?: boolean;
+}) {
+  const [selectedCert, setSelectedCert] = useState<Testimonial | null>(null);
 
   return (
     <>
@@ -199,14 +279,16 @@ export default function Testimonials() {
                     </div>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setSelectedCert(test)}
-                    className="inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-xl bg-white border border-brand-border/50 hover:border-secondary text-primary hover:text-secondary text-xs font-semibold transition-colors shadow-xs cursor-pointer"
-                  >
-                    <FileCheck2 className="h-3.5 w-3.5 text-secondary" />
-                    <span>View Certificate of Appreciation</span>
-                  </button>
+                  {showCertificates && (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedCert(test)}
+                      className="inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-xl bg-white border border-brand-border/50 hover:border-secondary text-primary hover:text-secondary text-xs font-semibold transition-colors shadow-xs cursor-pointer"
+                    >
+                      <FileCheck2 className="h-3.5 w-3.5 text-secondary" />
+                      <span>View Certificate of Appreciation</span>
+                    </button>
+                  )}
                 </div>
               </div>
             </SwiperSlide>
@@ -214,72 +296,86 @@ export default function Testimonials() {
         </Swiper>
       </div>
 
-      {/* Certificate Lightbox Modal */}
-      {selectedCert && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4"
-          onClick={() => setSelectedCert(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Certificate of Appreciation from ${selectedCert.name}`}
-        >
-          <div
-            className="relative w-full max-w-3xl max-h-[90vh] bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-brand-border/30 bg-brand-light">
-              <div className="min-w-0">
-                <h3 className="text-sm sm:text-base font-bold text-primary font-display truncate">
-                  {selectedCert.name} — {selectedCert.role}
-                </h3>
-                <p className="text-xs text-brand-muted truncate">
-                  {selectedCert.location} ({selectedCert.date})
-                </p>
-              </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <a
-                  href={selectedCert.certificateUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-brand-border/50 text-primary hover:text-secondary transition-colors"
-                >
-                  <span>Open</span>
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-                <button
-                  type="button"
-                  onClick={() => setSelectedCert(null)}
-                  className="p-1.5 rounded-lg text-brand-muted hover:text-primary hover:bg-white transition-colors cursor-pointer"
-                  aria-label="Close certificate preview"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
-            </div>
+      <CertificateModal
+        selectedCert={selectedCert}
+        onClose={() => setSelectedCert(null)}
+      />
+    </>
+  );
+}
 
-            <div className="flex-1 overflow-auto bg-neutral-100 p-4 flex items-center justify-center min-h-[60vh]">
-              {selectedCert.certificateType === "image" ? (
-                <div className="relative w-full flex justify-center">
-                  <Image
-                    src={selectedCert.certificateUrl}
-                    alt={`Certificate of Appreciation from ${selectedCert.name}`}
-                    width={1200}
-                    height={1600}
-                    className="max-h-[75vh] w-auto object-contain rounded-lg shadow-md bg-white"
-                    unoptimized
-                  />
-                </div>
-              ) : (
-                <iframe
-                  src={selectedCert.certificateUrl}
-                  title={`Certificate of Appreciation from ${selectedCert.name}`}
-                  className="w-full h-[75vh] rounded-lg border border-brand-border/30 bg-white"
+export function TestimonialsCertificates() {
+  const [selectedCert, setSelectedCert] = useState<Testimonial | null>(null);
+
+  return (
+    <>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {testimonials.map((test) => (
+          <div
+            key={test.id}
+            className="bg-white border border-brand-border/30 rounded-3xl overflow-hidden shadow-sm hover:shadow-premium transition-all duration-300 flex flex-col justify-between group"
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedCert(test)}
+              className="relative aspect-[4/3] w-full bg-neutral-50 border-b border-brand-border/20 overflow-hidden cursor-pointer flex items-center justify-center"
+            >
+              {test.certificateType === "image" ? (
+                <Image
+                  src={test.certificateUrl}
+                  alt={`Certificate of Appreciation from ${test.name}`}
+                  fill
+                  className="object-contain p-3 transition-transform duration-300 group-hover:scale-[1.03]"
+                  unoptimized
                 />
+              ) : (
+                <div className="flex flex-col items-center justify-center gap-2 p-6 text-center">
+                  <div className="h-14 w-14 rounded-2xl bg-secondary/10 text-secondary flex items-center justify-center">
+                    <FileCheck2 className="h-7 w-7" />
+                  </div>
+                  <span className="text-xs font-bold text-primary">
+                    PDF Appreciation Letter
+                  </span>
+                  <span className="text-[11px] text-brand-muted">
+                    Click to preview document
+                  </span>
+                </div>
               )}
+            </button>
+
+            <div className="p-5 flex flex-col flex-1 justify-between gap-4">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <span className="text-[11px] font-semibold text-secondary bg-secondary/10 px-2.5 py-0.5 rounded-full">
+                    {test.date}
+                  </span>
+                  <span className="text-[11px] text-brand-muted truncate">
+                    {test.location}
+                  </span>
+                </div>
+                <h3 className="text-base font-bold text-primary font-display leading-snug">
+                  {test.name}
+                </h3>
+                <p className="text-xs text-brand-muted mt-0.5">{test.role}</p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setSelectedCert(test)}
+                className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 px-3 rounded-xl bg-brand-light border border-brand-border/40 hover:border-secondary text-primary hover:text-secondary text-xs font-semibold transition-colors cursor-pointer"
+              >
+                <FileCheck2 className="h-3.5 w-3.5 text-secondary" />
+                <span>View Certificate</span>
+              </button>
             </div>
           </div>
-        </div>
-      )}
+        ))}
+      </div>
+
+      <CertificateModal
+        selectedCert={selectedCert}
+        onClose={() => setSelectedCert(null)}
+      />
     </>
   );
 }
