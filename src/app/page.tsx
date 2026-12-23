@@ -289,7 +289,7 @@ export default function Home() {
         <div className="mx-auto max-w-3xl text-center flex flex-col items-center gap-6">
           <div className="relative h-44 w-44 sm:h-48 sm:w-48">
             <Image
-              src="/images/internachi-badge.jpg"
+              src="/images/internachi-badge.png"
               alt="InterNACHI Certified Badge"
               fill
               className="object-contain"
