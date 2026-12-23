@@ -309,67 +309,80 @@ export function TestimonialsCertificates() {
 
   return (
     <>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {testimonials.map((test) => (
-          <div
-            key={test.id}
-            className="bg-white border border-brand-border/30 rounded-3xl overflow-hidden shadow-sm hover:shadow-premium transition-all duration-300 flex flex-col justify-between group"
-          >
-            <button
-              type="button"
-              onClick={() => setSelectedCert(test)}
-              className="relative aspect-[4/3] w-full bg-neutral-50 border-b border-brand-border/20 overflow-hidden cursor-pointer flex items-center justify-center"
-            >
-              {test.certificateType === "image" ? (
-                <Image
-                  src={test.certificateUrl}
-                  alt={`Certificate of Appreciation from ${test.name}`}
-                  fill
-                  className="object-contain p-3 transition-transform duration-300 group-hover:scale-[1.03]"
-                  unoptimized
-                />
-              ) : (
-                <div className="flex flex-col items-center justify-center gap-2 p-6 text-center">
-                  <div className="h-14 w-14 rounded-2xl bg-secondary/10 text-secondary flex items-center justify-center">
-                    <FileCheck2 className="h-7 w-7" />
+      <div className="w-full max-w-6xl px-4 sm:px-6 py-6 mx-auto">
+        <Swiper
+          modules={[Pagination, Autoplay]}
+          spaceBetween={20}
+          slidesPerView={1}
+          autoplay={{ delay: 5500, disableOnInteraction: false, pauseOnMouseEnter: true }}
+          pagination={{ clickable: true }}
+          breakpoints={{
+            640: { slidesPerView: 1, spaceBetween: 16 },
+            768: { slidesPerView: 2, spaceBetween: 20 },
+            1280: { slidesPerView: 3, spaceBetween: 24 },
+          }}
+          className="w-full pb-14"
+        >
+          {testimonials.map((test) => (
+            <SwiperSlide key={test.id} className="h-auto">
+              <div className="h-full bg-white border border-brand-border/30 rounded-3xl overflow-hidden shadow-sm hover:shadow-premium transition-all duration-300 flex flex-col justify-between group">
+                <button
+                  type="button"
+                  onClick={() => setSelectedCert(test)}
+                  className="relative aspect-[4/3] w-full bg-neutral-50 border-b border-brand-border/20 overflow-hidden cursor-pointer flex items-center justify-center"
+                >
+                  {test.certificateType === "image" ? (
+                    <Image
+                      src={test.certificateUrl}
+                      alt={`Certificate of Appreciation from ${test.name}`}
+                      fill
+                      className="object-contain p-3 transition-transform duration-300 group-hover:scale-[1.03]"
+                      unoptimized
+                    />
+                  ) : (
+                    <div className="flex flex-col items-center justify-center gap-2 p-6 text-center">
+                      <div className="h-14 w-14 rounded-2xl bg-secondary/10 text-secondary flex items-center justify-center">
+                        <FileCheck2 className="h-7 w-7" />
+                      </div>
+                      <span className="text-xs font-bold text-primary">
+                        PDF Appreciation Letter
+                      </span>
+                      <span className="text-[11px] text-brand-muted">
+                        Click to preview document
+                      </span>
+                    </div>
+                  )}
+                </button>
+
+                <div className="p-5 flex flex-col flex-1 justify-between gap-4">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="text-[11px] font-semibold text-secondary bg-secondary/10 px-2.5 py-0.5 rounded-full">
+                        {test.date}
+                      </span>
+                      <span className="text-[11px] text-brand-muted truncate">
+                        {test.location}
+                      </span>
+                    </div>
+                    <h3 className="text-base font-bold text-primary font-display leading-snug">
+                      {test.name}
+                    </h3>
+                    <p className="text-xs text-brand-muted mt-0.5">{test.role}</p>
                   </div>
-                  <span className="text-xs font-bold text-primary">
-                    PDF Appreciation Letter
-                  </span>
-                  <span className="text-[11px] text-brand-muted">
-                    Click to preview document
-                  </span>
-                </div>
-              )}
-            </button>
 
-            <div className="p-5 flex flex-col flex-1 justify-between gap-4">
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-[11px] font-semibold text-secondary bg-secondary/10 px-2.5 py-0.5 rounded-full">
-                    {test.date}
-                  </span>
-                  <span className="text-[11px] text-brand-muted truncate">
-                    {test.location}
-                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCert(test)}
+                    className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 px-3 rounded-xl bg-brand-light border border-brand-border/40 hover:border-secondary text-primary hover:text-secondary text-xs font-semibold transition-colors cursor-pointer"
+                  >
+                    <FileCheck2 className="h-3.5 w-3.5 text-secondary" />
+                    <span>View Certificate</span>
+                  </button>
                 </div>
-                <h3 className="text-base font-bold text-primary font-display leading-snug">
-                  {test.name}
-                </h3>
-                <p className="text-xs text-brand-muted mt-0.5">{test.role}</p>
               </div>
-
-              <button
-                type="button"
-                onClick={() => setSelectedCert(test)}
-                className="inline-flex items-center justify-center gap-1.5 w-full py-2.5 px-3 rounded-xl bg-brand-light border border-brand-border/40 hover:border-secondary text-primary hover:text-secondary text-xs font-semibold transition-colors cursor-pointer"
-              >
-                <FileCheck2 className="h-3.5 w-3.5 text-secondary" />
-                <span>View Certificate</span>
-              </button>
-            </div>
-          </div>
-        ))}
+            </SwiperSlide>
+          ))}
+        </Swiper>
       </div>
 
       <CertificateModal
