@@ -98,6 +98,18 @@ const testimonials: Testimonial[] = [
     certificateUrl: "/images/testimonials/silver-heights.pdf",
     certificateType: "pdf",
   },
+  {
+    id: 7,
+    name: "K.D.P. Multi Speciality Hospital",
+    role: "Managed by Shree Patel Seva Samaj",
+    location: "Atkot, Jasdan, Rajkot",
+    date: "Sep 2026",
+    rating: 5,
+    comment:
+      "Leakage was observed through our hospital roof at Atkot. Classic Solution's detailed visual and infrared (IR) examination and Property Inspection Report pinpointed all existing and potential leakage sources, enabling targeted grouting and waterproofing with satisfactory results.",
+    certificateUrl: "/images/testimonials/kdp-hospital.png",
+    certificateType: "image",
+  },
 ];
 
 function getInitials(name: string): string {
