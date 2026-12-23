@@ -366,7 +366,7 @@ export default function CaseStudiesPage() {
             ))}
           </ul>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div className="grid grid-cols-1 gap-6">
             <button
               type="button"
               onClick={() =>
@@ -377,20 +377,20 @@ export default function CaseStudiesPage() {
                     "General Toilet — Moisture spreading from concealed plumbing line in front and ledge wall near WC",
                 })
               }
-              className="lg:col-span-5 group text-left bg-brand-light/50 border border-brand-border/30 rounded-2xl overflow-hidden hover:shadow-premium transition-all flex flex-col"
+              className="group text-left bg-brand-light/50 border border-brand-border/30 rounded-2xl overflow-hidden hover:shadow-premium transition-all flex flex-col"
             >
-              <div className="relative flex-1 min-h-[220px] bg-white">
+              <div className="relative w-full aspect-[16/9] min-h-[280px] sm:min-h-[360px] bg-white">
                 <Image
                   src="/images/case-study/wc-concealed-plumbing.png"
                   alt="IR and visual image of moisture spreading from concealed plumbing line near WC"
                   fill
-                  className="object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03]"
+                  className="object-contain p-3 transition-transform duration-300 group-hover:scale-[1.02]"
                 />
-                <span className="absolute top-2.5 right-2.5 p-1.5 rounded-full bg-primary/80 text-white opacity-0 group-hover:opacity-100 transition-opacity">
-                  <ZoomIn className="h-3.5 w-3.5" />
+                <span className="absolute top-3 right-3 p-2 rounded-full bg-primary/80 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                  <ZoomIn className="h-4 w-4" />
                 </span>
               </div>
-              <p className="p-3 text-xs font-medium text-primary border-t border-brand-border/20">
+              <p className="p-3.5 text-xs sm:text-sm font-medium text-primary border-t border-brand-border/20">
                 IR vs. Visual — Concealed plumbing line in front &amp; ledge wall near WC
               </p>
             </button>
@@ -405,20 +405,20 @@ export default function CaseStudiesPage() {
                     "General Toilet — Gaps between tile joints on front/left/right walls and floor tile hollowness",
                 })
               }
-              className="lg:col-span-7 group text-left bg-brand-light/50 border border-brand-border/30 rounded-2xl overflow-hidden hover:shadow-premium transition-all flex flex-col"
+              className="group text-left bg-brand-light/50 border border-brand-border/30 rounded-2xl overflow-hidden hover:shadow-premium transition-all flex flex-col"
             >
-              <div className="relative flex-1 min-h-[220px] bg-white">
+              <div className="relative w-full aspect-[16/6] min-h-[240px] sm:min-h-[320px] bg-white">
                 <Image
                   src="/images/case-study/toilet-tile-gaps.png"
                   alt="Gaps between tile joints on walls and hollowness in floor tiles"
                   fill
-                  className="object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02]"
+                  className="object-contain p-3 transition-transform duration-300 group-hover:scale-[1.02]"
                 />
-                <span className="absolute top-2.5 right-2.5 p-1.5 rounded-full bg-primary/80 text-white opacity-0 group-hover:opacity-100 transition-opacity">
-                  <ZoomIn className="h-3.5 w-3.5" />
+                <span className="absolute top-3 right-3 p-2 rounded-full bg-primary/80 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                  <ZoomIn className="h-4 w-4" />
                 </span>
               </div>
-              <p className="p-3 text-xs font-medium text-primary border-t border-brand-border/20">
+              <p className="p-3.5 text-xs sm:text-sm font-medium text-primary border-t border-brand-border/20">
                 Visual Defects — Tile joint gaps near floor &amp; hollowness in floor tiles near right wall
               </p>
             </button>
