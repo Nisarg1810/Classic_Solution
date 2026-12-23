@@ -9,7 +9,6 @@ const toolImages = [
   "/images/services/2/1/Group 286.png",
   "/images/services/2/1/Group 280.png",
   "/images/services/2/1/Group 281.png",
-  "/images/services/2/1/Group 281.png",
   "/images/services/2/1/Group 282.png",
   "/images/services/2/1/Group 283.png",
   "/images/services/2/1/Group 285.png",
