@@ -26,7 +26,7 @@ const homeHighlights = [
     title: "Protect your most important investment",
     desc: "A pre-purchase inspection helps uncover seepage, cracks, poor finishing, and hidden service issues before they become expensive surprises.",
     image: "/images/home_highlights/1.jpeg",
-    link: "/about#Classic Solution-india",
+    link: "/about",
   },
   {
     title: "Professional Home Inspections Services",
@@ -52,7 +52,7 @@ const homeHighlights = [
     title: "Company Vision",
     desc: "To make property buying safer and more transparent across India through trained inspectors and consistent quality standards.",
     image: "/images/home_highlights/company-vision.png",
-    link: "/about",
+    link: "/about/vision",
   },
   {
     title: "NRI Property Care",
@@ -172,12 +172,13 @@ export default function Home() {
                   <p className="text-xs text-brand-text leading-relaxed font-light mb-4 flex-1">
                     {item.desc}
                   </p>
-                <div
-                  className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-secondary uppercase tracking-wider cursor-default select-none mt-auto"
-                >
-                  <span>Read Details</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </div>
+                  <Link
+                    href={item.link}
+                    className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-secondary hover:text-secondary-light uppercase tracking-wider mt-auto transition-colors group/link"
+                  >
+                    <span>Read Details</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/link:translate-x-1" />
+                  </Link>
                 </div>
               </div>
             ))}
