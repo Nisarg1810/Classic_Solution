@@ -3,7 +3,12 @@
 import Link from "next/link";
 import Image from "next/image";
 import { CheckCircle2, Building2, Layers, ShieldCheck, ArrowRight } from "lucide-react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, Pagination } from "swiper/modules";
 import PageHero from "@/components/PageHero";
+
+import "swiper/css";
+import "swiper/css/pagination";
 
 const scopeOfServices = [
   "3 Phase inspection of under construction property",
@@ -40,6 +45,18 @@ const propertyTypes = [
   "Bungalows",
   "Commercial Property",
   "Industrial",
+];
+
+const propertyTypeSlides = [
+  { name: "Homes, Villas & Apartments", image: "/images/coverage/11.png" },
+  { name: "Residential Complexes", image: "/images/coverage/12.png" },
+  { name: "Offices & Commercial", image: "/images/coverage/13.png" },
+  { name: "Hotels & Resorts", image: "/images/coverage/14.png" },
+  { name: "Schools & Institutions", image: "/images/coverage/15.png" },
+  { name: "Hospitals & Healthcare Facilities", image: "/images/coverage/16.png" },
+  { name: "Retail Stores & Malls", image: "/images/coverage/17.png" },
+  { name: "Developer Projects", image: "/images/coverage/18.png" },
+  { name: "Older & Heritage Properties", image: "/images/coverage/19.png" },
 ];
 
 export default function AboutPage() {
@@ -185,6 +202,44 @@ export default function AboutPage() {
                     <span>{type}</span>
                   </span>
                 ))}
+              </div>
+
+              {/* Small image slider of the 9 property types from the home page */}
+              <div className="mt-6">
+                <Swiper
+                  modules={[Autoplay, Pagination]}
+                  spaceBetween={14}
+                  slidesPerView={1.3}
+                  loop
+                  autoplay={{ delay: 2800, disableOnInteraction: false, pauseOnMouseEnter: true }}
+                  pagination={{ clickable: true }}
+                  breakpoints={{
+                    480: { slidesPerView: 2, spaceBetween: 14 },
+                    768: { slidesPerView: 3, spaceBetween: 16 },
+                    1024: { slidesPerView: 4, spaceBetween: 16 },
+                  }}
+                  className="w-full !pb-10"
+                >
+                  {propertyTypeSlides.map((slide) => (
+                    <SwiperSlide key={slide.name}>
+                      <div className="group rounded-2xl overflow-hidden border border-brand-border/40 bg-brand-light shadow-sm hover:shadow-md transition-all">
+                        <div className="relative aspect-[4/3] w-full overflow-hidden bg-white">
+                          <Image
+                            src={slide.image}
+                            alt={slide.name}
+                            fill
+                            sizes="(max-width: 480px) 75vw, (max-width: 768px) 48vw, (max-width: 1024px) 32vw, 24vw"
+                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                            unoptimized
+                          />
+                        </div>
+                        <p className="px-3 py-2.5 text-[11px] sm:text-xs font-bold text-primary text-center truncate">
+                          {slide.name}
+                        </p>
+                      </div>
+                    </SwiperSlide>
+                  ))}
+                </Swiper>
               </div>
             </div>
           </div>

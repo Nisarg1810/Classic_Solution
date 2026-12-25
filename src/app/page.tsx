@@ -26,7 +26,7 @@ const homeHighlights = [
     title: "Protect your most important investment",
     desc: "A pre-purchase inspection helps uncover seepage, cracks, poor finishing, and hidden service issues before they become expensive surprises.",
     image: "/images/home_highlights/1.jpeg",
-    link: "/about",
+    link: "/services/serving-the-entire-real-estate-value-chain",
   },
   {
     title: "Professional Home Inspections Services",
