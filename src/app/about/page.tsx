@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { CheckCircle2, Building2, Layers, ShieldCheck, ArrowRight } from "lucide-react";
+import { CheckCircle2, Layers, ShieldCheck, ArrowRight } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
 import PageHero from "@/components/PageHero";
@@ -27,24 +27,6 @@ const whyChooseItems = [
   "Professional and systematic inspection",
   "Plumbing & Water Leakage Inspection",
   "Clear inspection findings and practical recommendations",
-];
-
-const propertyConditions = ["New", "Existing", "Old", "Heritage"];
-
-const propertyTypes = [
-  "Homes",
-  "Offices",
-  "Banks",
-  "Schools",
-  "Warehouses",
-  "Shopping Malls",
-  "Factories",
-  "Residential Projects",
-  "Bus Stands",
-  "Buildings",
-  "Bungalows",
-  "Commercial Property",
-  "Industrial",
 ];
 
 const propertyTypeSlides = [
@@ -171,41 +153,14 @@ export default function AboutPage() {
             </h2>
           </div>
 
-          <div className="bg-white border border-brand-border/40 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col gap-6">
+          <div className="bg-white border border-brand-border/40 rounded-3xl p-6 sm:p-8 shadow-sm">
             <div>
-              <p className="text-xs font-bold text-secondary uppercase tracking-wider mb-3">
-                Property Stages
-              </p>
-              <div className="flex flex-wrap gap-2.5">
-                {propertyConditions.map((cond) => (
-                  <span
-                    key={cond}
-                    className="px-4 py-1.5 rounded-full bg-primary text-white text-xs font-bold tracking-wide"
-                  >
-                    {cond}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="border-t border-brand-border/40 pt-5">
-              <p className="text-xs font-bold text-secondary uppercase tracking-wider mb-3">
+              <p className="text-xs font-bold text-secondary uppercase tracking-wider mb-4">
                 Property Categories
               </p>
-              <div className="flex flex-wrap gap-2.5">
-                {propertyTypes.map((type) => (
-                  <span
-                    key={type}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-light border border-brand-border/60 text-xs font-semibold text-primary"
-                  >
-                    <Building2 className="h-3.5 w-3.5 text-secondary shrink-0" />
-                    <span>{type}</span>
-                  </span>
-                ))}
-              </div>
 
               {/* Small image slider of the 9 property types from the home page */}
-              <div className="mt-6">
+              <div>
                 <Swiper
                   modules={[Autoplay, Pagination]}
                   spaceBetween={14}

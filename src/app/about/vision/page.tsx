@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Eye, Zap, Sun, Activity, ArrowRight } from "lucide-react";
+import { Eye, Zap, Sun, ArrowRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
 
 const keyServiceAreas = [
   {
-    icon: Activity,
+    icon: Zap,
     title: "Energy Audit",
     desc: "Identifying energy-saving opportunities, reducing energy consumption, and improving overall energy efficiency.",
     href: "/services/energy-audit",
@@ -17,12 +17,6 @@ const keyServiceAreas = [
     title: "Solar Panel Inspection",
     desc: "Inspecting solar PV systems to identify defects, hotspots, damaged modules, performance issues, and potential safety risks, helping maximize system efficiency and lifespan.",
     href: "/services/energy-audit/solar",
-  },
-  {
-    icon: Zap,
-    title: "Electrical Utilities Inspection",
-    desc: "Assessing electrical infrastructure and utility systems to identify faults, safety hazards, deterioration, and maintenance requirements, ensuring reliable and safe operation.",
-    href: "/services/energy-audit/electrical",
   },
 ];
 
@@ -93,7 +87,7 @@ export default function CompanyVisionPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
             {keyServiceAreas.map((area) => (
               <Link
                 key={area.title}
