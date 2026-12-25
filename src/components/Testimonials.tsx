@@ -19,17 +19,17 @@ interface ClientReview {
 const clientReviews: ClientReview[] = [
   {
     id: 1,
-    name: "Dr. Zenith Sinojiya",
-    rating: 5,
-    comment:
-      "Prompt service .. detailed examination and crisp report and perfect follow up service .. satisfactory overall",
-  },
-  {
-    id: 2,
     name: "Yash Dave",
     rating: 5,
     comment:
       "Thank you for the thermal inspection and detailed report. The moisture mapping and thermal images made it easy to understand the issue and likely leakage path. Your observations helped us narrow down the suspected area quickly and avoid guesswork. Appreciate the clear documentation and timely support.",
+  },
+  {
+    id: 2,
+    name: "Dr. Zenith Sinojiya",
+    rating: 5,
+    comment:
+      "Prompt service .. detailed examination and crisp report and perfect follow up service .. satisfactory overall",
   },
   {
     id: 3,
@@ -276,7 +276,7 @@ export default function Testimonials({
       >
         {clientReviews.map((review) => (
           <SwiperSlide key={review.id} className="!h-auto flex">
-            <article className="flex flex-col w-full h-full bg-white border border-brand-border/40 p-6 sm:p-7 rounded-3xl shadow-sm hover:shadow-premium relative transition-all duration-300 group">
+            <article className="flex flex-col w-full h-full bg-white border-2 border-primary/15 hover:border-secondary/60 p-6 sm:p-7 rounded-3xl shadow-md hover:shadow-premium relative transition-all duration-300 group">
               <div className="absolute right-5 top-5 text-primary/[0.07] pointer-events-none">
                 <Quote className="h-11 w-11 sm:h-12 sm:w-12" />
               </div>

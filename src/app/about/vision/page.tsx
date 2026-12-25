@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { Eye, Zap, Sun, Activity, ArrowRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
 
@@ -38,7 +39,20 @@ export default function CompanyVisionPage() {
 
       {/* -- VISION 2030 STATEMENT -- */}
       <section className="py-12 sm:py-20 bg-brand-light px-4 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 items-center">
+        <div className="mx-auto max-w-5xl flex flex-col gap-10 sm:gap-12">
+          <div className="w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-brand-border/40 shadow-premium bg-white">
+            <Image
+              src="/images/vision-2030-banner.jpg"
+              alt="Leading Energy & Infrastructure Inspection by 2030 — Classic Solution Vision"
+              width={1600}
+              height={900}
+              className="w-full h-auto object-cover"
+              priority
+              unoptimized
+            />
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 items-center">
           <div className="flex flex-col gap-5">
             <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">
               Company Vision
@@ -62,6 +76,7 @@ export default function CompanyVisionPage() {
               &ldquo;To build a safer, more energy-efficient, and sustainable future through innovative inspection, auditing, and technology-driven solutions.&rdquo;
             </blockquote>
             <p className="text-white/60 text-xs font-light">— Classic Solution</p>
+          </div>
           </div>
         </div>
       </section>

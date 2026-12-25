@@ -9,10 +9,6 @@ interface ClientLogo {
 
 const clientLogos: ClientLogo[] = [
   {
-    name: "Vraj Infrastructure Pvt. Ltd.",
-    src: "/images/clients/vraj-infrastructure.png",
-  },
-  {
     name: "Crystal Group",
     src: "/images/clients/crystal-group.png",
   },
