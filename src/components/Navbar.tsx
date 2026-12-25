@@ -30,7 +30,7 @@ const navLinks = [
       { name: "Construction Finishing Inspection for Real Estate Developers", href: "/services/construction-finishing" },
       { name: "HVAC Inspection", href: "/services/energy-audit/hvac" },
       { name: "Ground Penetrating Radar (GPR) Services", href: "/services/gpr" },
-      { name: "Energy audit: Solar Panel Inspection", href: "/services/energy-audit/solar" },
+      { name: "Solar Panel Thermal Inspection", href: "/services/energy-audit/solar" },
       { name: "Energy audit: Electrical Utilities", href: "/services/energy-audit/electrical" },
     ],
   },

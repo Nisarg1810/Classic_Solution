@@ -9,7 +9,7 @@ export default function SolarAuditPage() {
       <PageHero
         badge="Coming Soon"
         title="Coming Soon:"
-        titleHighlight="Energy Audit: Solar Panel Thermal Inspection"
+        titleHighlight="Solar Panel Thermal Inspection"
         subtitle="Maximize Solar Performance with Advanced Infrared Thermography — Identify Hidden Defects, Prevent Outages, and Secure High Yields."
         breadcrumbs={[
           { label: "Services", href: "/services" },
@@ -18,7 +18,7 @@ export default function SolarAuditPage() {
         ]}
       />
 
-      <ComingSoonSection serviceName="Energy Audit: Solar Panel Inspection" />
+      <ComingSoonSection serviceName="Solar Panel Thermal Inspection" />
     </div>
   );
 }

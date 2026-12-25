@@ -145,13 +145,15 @@ export default function CaseStudiesPage() {
           transition={{ duration: 0.5 }}
           className="bg-white border border-brand-border/30 rounded-3xl overflow-hidden shadow-sm"
         >
-          <div className="relative w-full aspect-[16/7] sm:aspect-[16/6.5] bg-neutral-100">
+          <div className="relative w-full bg-white">
             <Image
               src="/images/case-study/cover-banner.png"
               alt="Classic Solution Case Study — Complex Water Leakage & Seepage Problem in Rajkot"
-              fill
-              className="object-cover"
+              width={3054}
+              height={1440}
+              className="w-full h-auto block"
               priority
+              unoptimized
             />
           </div>
 
