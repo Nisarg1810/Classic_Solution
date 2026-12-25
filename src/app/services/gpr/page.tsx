@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Radar, Check, ArrowLeft, PhoneCall, ShieldCheck } from "lucide-react";
+import { Check, ArrowLeft, PhoneCall, ShieldCheck } from "lucide-react";
 import PageHero from "@/components/PageHero";
 
 const gprSteps = [
@@ -127,61 +127,8 @@ export default function GPRPage() {
             />
           </div>
 
-          {/* Section 1: Overview */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <div className="lg:col-span-7 flex flex-col gap-4 sm:gap-6 text-left">
-              <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">
-                Advanced Radar Diagnostics
-              </span>
-              <h2 className="text-2xl sm:text-4xl font-extrabold font-display text-primary leading-tight">
-                Ground Penetrating Radar (GPR) Survey Services
-              </h2>
-              <p className="text-xs sm:text-base text-brand-text leading-relaxed font-light">
-                Ground Penetrating Radar (GPR) is a non-destructive testing (NDT) technology that uses
-                high-frequency electromagnetic waves to detect and map objects, utilities, and structural
-                elements hidden beneath the ground or inside concrete without causing any damage.
-              </p>
-              <p className="text-xs sm:text-base text-brand-muted leading-relaxed font-light">
-                It provides fast, accurate, and reliable subsurface information, making it ideal for
-                construction, infrastructure, property inspections, and engineering projects.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-2 w-full sm:w-auto">
-                <Link href="/contact" className="text-center px-6 py-3 bg-secondary hover:bg-secondary-light text-white font-bold rounded-full shadow-md transition-all text-xs uppercase tracking-wider">
-                  Book GPR Survey
-                </Link>
-                <Link href="/services" className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-primary hover:text-secondary uppercase tracking-wider border border-primary/20 hover:border-secondary px-5 py-3 rounded-full bg-white shadow-sm">
-                  <ArrowLeft className="h-4 w-4" /> All Services
-                </Link>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-brand-border/30 shadow-premium flex flex-col gap-5 sm:gap-6">
-              <div className="flex items-center gap-4 border-b border-brand-border pb-4">
-                <div className="h-10 w-10 rounded-2xl bg-secondary/10 text-secondary flex items-center justify-center shrink-0">
-                  <Radar className="h-5 w-5" />
-                </div>
-                <div>
-                  <h3 className="text-sm sm:text-base font-bold text-primary">Subsurface Safety</h3>
-                  <p className="text-[11px] sm:text-xs text-brand-muted font-light mt-0.5">Locate features up to 30+ feet deep.</p>
-                </div>
-              </div>
-              <p className="text-xs text-brand-muted leading-relaxed font-light">
-                GPR provides a safe window into slabs, soils, and concrete in real-time, eliminating the risk of cutting live cables or active utility pipes.
-              </p>
-              <div className="bg-brand-light border border-brand-border/40 p-4 rounded-xl flex items-center gap-4">
-                <div className="h-10 w-10 rounded-full bg-secondary flex items-center justify-center text-white shrink-0">
-                  <PhoneCall className="h-4 w-4" />
-                </div>
-                <div>
-                  <p className="text-[10px] text-brand-muted uppercase font-bold tracking-wider">Helpline</p>
-                  <p className="text-xs sm:text-sm font-bold text-primary">76000 78862</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
           {/* Section 3: How GPR Works (6-Step Infographic) */}
-          <div className="border-t border-brand-border/40 pt-12 sm:pt-24">
+          <div className="pt-4 sm:pt-6">
             <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12 flex flex-col gap-2">
               <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">
                 NDT Workflow
