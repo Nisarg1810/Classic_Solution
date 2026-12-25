@@ -95,16 +95,14 @@ export default function ContactPage() {
                   {item.href ? (
                     <a
                       href={item.href}
-                      className={`font-semibold text-primary hover:text-secondary transition-colors leading-snug block mb-1 ${
-                        item.label === "Email"
-                          ? "text-[12.5px] xl:text-[13px] whitespace-nowrap"
-                          : "text-sm break-words"
+                      className={`text-[12.5px] xl:text-[13px] font-semibold text-primary hover:text-secondary transition-colors leading-snug block mb-1 ${
+                        item.label === "Email" ? "whitespace-nowrap" : "break-words"
                       }`}
                     >
                       {item.value}
                     </a>
                   ) : (
-                    <p className="text-sm font-semibold text-primary leading-snug mb-1">{item.value}</p>
+                    <p className="text-[12.5px] xl:text-[13px] font-semibold text-primary leading-snug mb-1">{item.value}</p>
                   )}
                   <p className="text-xs text-brand-muted">{item.sub}</p>
                 </motion.div>
