@@ -39,6 +39,9 @@ const galleryItems: GalleryItem[] = [
   { id: 24, title: "All Types of Properties Inspected", category: "electrical", imageUrl: "/images/gallery/gallery-24.jpg" },
   { id: 25, title: "Property Inspection Benefits for Developers & Builders", category: "property", imageUrl: "/images/gallery/gallery-25.jpg" },
   { id: 26, title: "Latest Inspection Tools & Technologies Scope", category: "thermal", imageUrl: "/images/gallery/gallery-26.jpg" },
+  { id: 27, title: "Is Your Home Roof Leaking?", category: "moisture", imageUrl: "/images/gallery/gallery-27.png" },
+  { id: 28, title: "Unable to Track Down the Source of Water Seepage?", category: "moisture", imageUrl: "/images/gallery/gallery-28.png" },
+  { id: 29, title: "Leading Energy & Infrastructure Inspection by 2030", category: "electrical", imageUrl: "/images/gallery/gallery-29.jpg" },
 ];
 
 const categories = [

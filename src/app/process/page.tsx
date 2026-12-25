@@ -65,7 +65,7 @@ export default function ProcessPage() {
             <span className="text-secondary font-bold tracking-wider uppercase text-xs sm:text-sm">What You Receive</span>
             <h2 className="text-2xl sm:text-4xl font-extrabold font-display text-primary mt-2">Professional Digital Inspection Report</h2>
             <p className="text-brand-muted mt-3 text-xs sm:text-sm leading-relaxed font-light">
-              Every inspection concludes with a comprehensive digital report packed with thermal images, analysis data, and actionable recommendations — delivered within 24-48 hours.
+              Every inspection concludes with a comprehensive digital report packed with thermal images, analysis data, and actionable recommendations — delivered .
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5">
@@ -171,7 +171,7 @@ export default function ProcessPage() {
               Ready to Get Started?
             </h2>
             <p className="text-white/65 text-sm sm:text-base font-light">
-              Schedule your inspection today. Our team will visit your facility, conduct a thorough thermal scan, and deliver a comprehensive report within 24-48 hours.
+              Schedule your inspection today. Our team will visit your facility, conduct a thorough thermal scan, and deliver a comprehensive report .
             </p>
             <a
               href="tel:+912812990030"

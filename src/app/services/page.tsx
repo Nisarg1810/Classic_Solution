@@ -246,7 +246,7 @@ export default function ServicesPage() {
               Detailed Software-Driven Inspection Reports
             </h2>
             <p className="text-sm sm:text-base text-brand-text leading-relaxed font-light">
-              Every property inspection concludes with a professional digital report delivered within 24-48 hours.
+              Every property inspection concludes with a professional digital report delivered .
             </p>
             <p className="text-sm sm:text-base text-brand-muted leading-relaxed font-light">
               The report contains visual and thermal camera photographs of identified defects, details about moisture spreads, and severity levels (Critical, High, Medium, Low). It provides a precise description of issues alongside our technical recommendations for repairs.

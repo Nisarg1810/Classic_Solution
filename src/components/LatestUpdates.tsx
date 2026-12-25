@@ -81,7 +81,7 @@ export default function LatestUpdates() {
                 </div>
 
                 {/* Title */}
-                <div className="p-4">
+                <div className="p-4 flex-1">
                   <p
                     className={`text-[13px] font-semibold text-[#333333] leading-snug ${
                       cat.href ? "group-hover:text-secondary transition-colors" : ""
@@ -94,7 +94,7 @@ export default function LatestUpdates() {
             );
 
             return (
-              <div key={cat.label} className="flex flex-col gap-3">
+              <div key={cat.label} className="flex flex-col gap-3 h-full">
                 {/* Category Label */}
                 <h3 className="text-base font-bold text-[#333333] font-display">
                   {cat.label}
@@ -104,12 +104,12 @@ export default function LatestUpdates() {
                 {cat.href ? (
                   <Link
                     href={cat.href}
-                    className="flex flex-col bg-white border border-neutral-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow group"
+                    className="flex flex-col flex-1 bg-white border border-neutral-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow group"
                   >
                     {cardInner}
                   </Link>
                 ) : (
-                  <div className="flex flex-col bg-white border border-neutral-200 overflow-hidden shadow-sm">
+                  <div className="flex flex-col flex-1 bg-white border border-neutral-200 overflow-hidden shadow-sm">
                     {cardInner}
                   </div>
                 )}

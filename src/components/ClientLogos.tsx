@@ -36,6 +36,10 @@ const clientLogos: ClientLogo[] = [
     name: "DMart",
     src: "/images/clients/dmart.jpg",
   },
+  {
+    name: "Apple Altura",
+    src: "/images/clients/apple-altura.png",
+  },
 ];
 
 export default function ClientLogos() {
