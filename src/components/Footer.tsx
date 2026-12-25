@@ -2,6 +2,20 @@ import Link from "next/link";
 import Image from "next/image";
 import { Mail, Phone, MapPin } from "lucide-react";
 
+function TelephoneIcon({ className = "h-3 w-3" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M4.5 5.5C7.2 3.8 16.8 3.8 19.5 5.5C21 6.4 21.5 8.1 21 9.4C20.7 10.1 19.9 10.5 19.1 10.5H16.8C16 10.5 15.4 9.9 15.4 9.1V8C13.2 7.6 10.8 7.6 8.6 8V9.1C8.6 9.9 8 10.5 7.2 10.5H4.9C4.1 10.5 3.3 10.1 3 9.4C2.5 8.1 3 6.4 4.5 5.5Z" />
+      <path d="M7.5 11.5H16.5L19.2 16.6C19.8 17.8 18.9 19.2 17.5 19.2H6.5C5.1 19.2 4.2 17.8 4.8 16.6L7.5 11.5ZM12 13.5C10.9 13.5 10 14.4 10 15.5C10 16.6 10.9 17.5 12 17.5C13.1 17.5 14 16.6 14 15.5C14 14.4 13.1 13.5 12 13.5Z" />
+    </svg>
+  );
+}
+
 const quickLinks = [
   { label: "Home", href: "/" },
   { label: "About – Company Details", href: "/about" },
@@ -158,16 +172,26 @@ export default function Footer() {
                 <div className="h-6 w-6 rounded-md bg-secondary/10 flex items-center justify-center shrink-0 mt-0.5">
                   <MapPin className="h-3 w-3 text-secondary" />
                 </div>
-                <span className="leading-relaxed">Raj Palace, Hari Nagar,<br />Rajkot, Gujarat 360005, India</span>
+                <a
+                  href="https://maps.app.goo.gl/Vvgyi85n9BEFxLMd6?g_st=awb"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="leading-relaxed hover:text-secondary transition-colors"
+                >
+                  Raj Palace, Hari Nagar,<br />Rajkot, Gujarat 360005, India
+                </a>
               </div>
-              <div className="flex items-start gap-2">
-                <div className="h-6 w-6 rounded-md bg-secondary/10 flex items-center justify-center shrink-0 mt-0.5">
+              <div className="flex items-center gap-2">
+                <div className="h-6 w-6 rounded-md bg-secondary/10 flex items-center justify-center shrink-0">
                   <Phone className="h-3 w-3 text-secondary" />
                 </div>
-                <div className="flex flex-col gap-0.5">
-                  <a href="tel:+917600078862" className="hover:text-secondary transition-colors">76000 78862</a>
-                  <a href="tel:+912812990030" className="hover:text-secondary transition-colors">0281 2990030</a>
+                <a href="tel:+917600078862" className="hover:text-secondary transition-colors">76000 78862</a>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="h-6 w-6 rounded-md bg-secondary/10 flex items-center justify-center shrink-0">
+                  <TelephoneIcon className="h-3 w-3 text-secondary" />
                 </div>
+                <a href="tel:+912812990030" className="hover:text-secondary transition-colors">0281 2990030</a>
               </div>
               <div className="flex items-start gap-2">
                 <div className="h-6 w-6 rounded-md bg-secondary/10 flex items-center justify-center shrink-0 mt-0.5">

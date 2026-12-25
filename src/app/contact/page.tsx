@@ -75,7 +75,7 @@ export default function ContactPage() {
 
       {/* ── CONTACT DETAILS STRIP ── */}
       <section className="py-12 sm:py-16 bg-brand-light px-6 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-5xl">
+        <div className="mx-auto max-w-6xl">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {contactDetails.map((item, idx) => {
               const Icon = item.icon;
@@ -86,14 +86,21 @@ export default function ContactPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: idx * 0.08 }}
-                  className="bg-white border border-brand-border/30 rounded-2xl p-5 hover:shadow-premium transition-premium hover:border-secondary group"
+                  className="bg-white border border-brand-border/30 rounded-2xl p-5 hover:shadow-premium transition-premium hover:border-secondary group min-w-0"
                 >
                   <div className="h-11 w-11 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center mb-4 group-hover:bg-secondary group-hover:text-white transition-colors duration-300">
                     <Icon className="h-5 w-5" />
                   </div>
                   <p className="text-xs font-bold text-brand-muted uppercase tracking-wider mb-1">{item.label}</p>
                   {item.href ? (
-                    <a href={item.href} className="text-sm font-semibold text-primary hover:text-secondary transition-colors leading-snug block mb-1 break-all sm:break-words">
+                    <a
+                      href={item.href}
+                      className={`font-semibold text-primary hover:text-secondary transition-colors leading-snug block mb-1 ${
+                        item.label === "Email"
+                          ? "text-[12.5px] xl:text-[13px] whitespace-nowrap"
+                          : "text-sm break-words"
+                      }`}
+                    >
                       {item.value}
                     </a>
                   ) : (
@@ -155,9 +162,24 @@ export default function ContactPage() {
                   title="Classic Solution Rajkot Corporate Office Location"
                 />
               </div>
-              <p className="text-xs text-brand-muted mt-2">
-                Raj Palace, Hari Nagar, Rajkot, Gujarat 360005, India
-              </p>
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mt-2">
+                <a
+                  href="https://maps.app.goo.gl/Vvgyi85n9BEFxLMd6?g_st=awb"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-brand-muted hover:text-secondary transition-colors"
+                >
+                  Raj Palace, Hari Nagar, Rajkot, Gujarat 360005, India
+                </a>
+                <a
+                  href="https://maps.app.goo.gl/Vvgyi85n9BEFxLMd6?g_st=awb"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-secondary hover:underline shrink-0"
+                >
+                  Open in Google Maps →
+                </a>
+              </div>
             </div>
           </div>
 
