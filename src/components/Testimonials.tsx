@@ -3,11 +3,56 @@
 import { useState, useEffect } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay } from "swiper/modules";
-import { Star, Quote, FileCheck2, X, ExternalLink } from "lucide-react";
+import { Star, Quote, FileCheck2, X, ExternalLink, BadgeCheck } from "lucide-react";
 import Image from "next/image";
 
 import "swiper/css";
 import "swiper/css/pagination";
+
+interface ClientReview {
+  id: number;
+  name: string;
+  rating: number;
+  comment: string;
+}
+
+const clientReviews: ClientReview[] = [
+  {
+    id: 1,
+    name: "Dr. Zenith Sinojiya",
+    rating: 5,
+    comment:
+      "Prompt service .. detailed examination and crisp report and perfect follow up service .. satisfactory overall",
+  },
+  {
+    id: 2,
+    name: "Yash Dave",
+    rating: 5,
+    comment:
+      "Thank you for the thermal inspection and detailed report. The moisture mapping and thermal images made it easy to understand the issue and likely leakage path. Your observations helped us narrow down the suspected area quickly and avoid guesswork. Appreciate the clear documentation and timely support.",
+  },
+  {
+    id: 3,
+    name: "Sahil Santoki",
+    rating: 5,
+    comment:
+      "Thorough checking & reporting for your property!! Highly recommend to hire them for leakage inspection!! Great service!!",
+  },
+  {
+    id: 4,
+    name: "Dharmik Patel",
+    rating: 5,
+    comment:
+      "Extremely sharp work nd very supportive staff members nd give 100% accurate results.",
+  },
+  {
+    id: 5,
+    name: "Malay Kothadia",
+    rating: 5,
+    comment:
+      "Good work by team and scanning technogy help to save time and money and house disturbance while water leakage issue.. Nice service..",
+  },
+];
 
 interface Testimonial {
   id: number;
@@ -208,99 +253,72 @@ function CertificateModal({
 }
 
 export default function Testimonials({
-  showCertificates = true,
+  showCertificates: _showCertificates = true,
 }: {
   showCertificates?: boolean;
 }) {
-  const [selectedCert, setSelectedCert] = useState<Testimonial | null>(null);
+  void _showCertificates;
 
   return (
-    <>
-      <div className="w-full max-w-6xl px-4 sm:px-6 py-6 mx-auto">
-        <Swiper
-          modules={[Pagination, Autoplay]}
-          spaceBetween={20}
-          slidesPerView={1}
-          autoplay={{ delay: 5500, disableOnInteraction: false, pauseOnMouseEnter: true }}
-          pagination={{ clickable: true }}
-          breakpoints={{
-            640: { slidesPerView: 1, spaceBetween: 16 },
-            768: { slidesPerView: 2, spaceBetween: 20 },
-            1280: { slidesPerView: 3, spaceBetween: 24 },
-          }}
-          className="w-full pb-14"
-        >
-          {testimonials.map((test) => (
-            <SwiperSlide key={test.id} className="h-auto">
-              <div className="flex flex-col justify-between h-full bg-brand-light border border-brand-border/40 p-5 sm:p-7 rounded-3xl shadow-premium relative group transition-all duration-300 hover:shadow-premium-hover">
-                <div className="absolute right-4 sm:right-6 top-4 sm:top-6 text-primary/10 pointer-events-none">
-                  <Quote className="h-10 w-10 sm:h-14 sm:w-14" />
+    <div className="w-full max-w-6xl px-4 sm:px-6 py-4 mx-auto">
+      <Swiper
+        modules={[Pagination, Autoplay]}
+        spaceBetween={24}
+        slidesPerView={1}
+        autoplay={{ delay: 5500, disableOnInteraction: false, pauseOnMouseEnter: true }}
+        pagination={{ clickable: true }}
+        breakpoints={{
+          640: { slidesPerView: 1, spaceBetween: 16 },
+          768: { slidesPerView: 2, spaceBetween: 20 },
+          1024: { slidesPerView: 3, spaceBetween: 24 },
+        }}
+        className="w-full !pb-12"
+      >
+        {clientReviews.map((review) => (
+          <SwiperSlide key={review.id} className="!h-auto flex">
+            <article className="flex flex-col w-full h-full bg-white border border-brand-border/40 p-6 sm:p-7 rounded-3xl shadow-sm hover:shadow-premium relative transition-all duration-300 group">
+              <div className="absolute right-5 top-5 text-primary/[0.07] pointer-events-none">
+                <Quote className="h-11 w-11 sm:h-12 sm:w-12" />
+              </div>
+
+              {/* 5-Star Rating */}
+              <div className="flex items-center gap-2 mb-4 relative z-10">
+                <div
+                  className="flex items-center gap-0.5 text-[#FBBF24]"
+                  aria-label={`${review.rating} out of 5 stars`}
+                >
+                  {Array.from({ length: review.rating }).map((_, i) => (
+                    <Star key={i} className="h-4 w-4 sm:h-[18px] sm:w-[18px] fill-current" />
+                  ))}
                 </div>
+                <span className="text-xs font-bold text-primary/70">5.0</span>
+              </div>
 
-                <div className="flex items-center justify-between gap-2 mb-4 sm:mb-5">
-                  <div className="flex gap-1 text-[#FBBF24]">
-                    {Array.from({ length: test.rating }).map((_, i) => (
-                      <Star key={i} className="h-4 w-4 sm:h-5 sm:w-5 fill-current" />
-                    ))}
-                  </div>
-                  <span className="text-[11px] font-semibold text-secondary bg-secondary/10 px-2.5 py-0.5 rounded-full">
-                    {test.date}
-                  </span>
+              {/* Review Text */}
+              <p className="text-brand-text text-xs sm:text-sm leading-relaxed flex-1 mb-6 relative z-10">
+                &ldquo;{review.comment}&rdquo;
+              </p>
+
+              {/* Reviewer Footer */}
+              <div className="border-t border-brand-border/30 pt-4 mt-auto flex items-center gap-3 relative z-10">
+                <div className="h-11 w-11 shrink-0 rounded-full bg-primary text-white font-bold text-sm flex items-center justify-center border-2 border-secondary/40 shadow-sm">
+                  {getInitials(review.name)}
                 </div>
-
-                <p className="text-brand-text text-xs sm:text-sm leading-relaxed italic mb-5 sm:mb-6 relative z-10">
-                  &ldquo;{test.comment}&rdquo;
-                </p>
-
-                <div className="border-t border-brand-border/30 pt-4 mt-auto flex flex-col gap-3">
-                  <div className="flex items-center gap-3">
-                    {test.logoUrl ? (
-                      <div className="relative h-11 w-11 shrink-0 rounded-full overflow-hidden bg-white border border-brand-border/50 p-1.5 shadow-sm">
-                        <Image
-                          src={test.logoUrl}
-                          alt={test.role}
-                          fill
-                          className="object-contain p-1"
-                          unoptimized
-                        />
-                      </div>
-                    ) : (
-                      <div className="h-11 w-11 shrink-0 rounded-full bg-primary text-white font-bold text-sm flex items-center justify-center border-2 border-secondary/50 shadow-sm">
-                        {getInitials(test.name)}
-                      </div>
-                    )}
-                    <div className="min-w-0">
-                      <h4 className="text-primary font-bold text-sm sm:text-base font-display truncate">
-                        {test.name}
-                      </h4>
-                      <p className="text-[11px] sm:text-xs text-brand-muted leading-snug line-clamp-2">
-                        {test.role} • {test.location}
-                      </p>
-                    </div>
-                  </div>
-
-                  {showCertificates && (
-                    <button
-                      type="button"
-                      onClick={() => setSelectedCert(test)}
-                      className="inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-xl bg-white border border-brand-border/50 hover:border-secondary text-primary hover:text-secondary text-xs font-semibold transition-colors shadow-xs cursor-pointer"
-                    >
-                      <FileCheck2 className="h-3.5 w-3.5 text-secondary" />
-                      <span>View Certificate of Appreciation</span>
-                    </button>
-                  )}
+                <div className="min-w-0">
+                  <h4 className="text-primary font-bold text-sm sm:text-base font-display truncate">
+                    {review.name}
+                  </h4>
+                  <p className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 mt-0.5">
+                    <BadgeCheck className="h-3.5 w-3.5 shrink-0" />
+                    <span>Verified Client</span>
+                  </p>
                 </div>
               </div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
-      </div>
-
-      <CertificateModal
-        selectedCert={selectedCert}
-        onClose={() => setSelectedCert(null)}
-      />
-    </>
+            </article>
+          </SwiperSlide>
+        ))}
+      </Swiper>
+    </div>
   );
 }
 

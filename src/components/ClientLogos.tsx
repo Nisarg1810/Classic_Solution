@@ -90,7 +90,7 @@ export default function ClientLogos() {
                         src={logo.src}
                         alt={logo.name}
                         fill
-                        className="object-contain transition-transform duration-300 hover:scale-105"
+                        className="object-contain mix-blend-multiply transition-transform duration-300 hover:scale-105"
                         sizes="(max-width: 640px) 176px, 208px"
                         unoptimized
                       />

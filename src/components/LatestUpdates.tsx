@@ -44,7 +44,7 @@ export default function LatestUpdates() {
   return (
     <section className="py-14 sm:py-20 bg-[#f5f5f5] px-4 sm:px-10 lg:px-20 border-t border-neutral-200">
       <div className="mx-auto max-w-5xl">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-stretch gap-x-8 gap-y-12">
           {categories.map((cat) => {
             const cardInner = (
               <>
@@ -81,7 +81,7 @@ export default function LatestUpdates() {
                 </div>
 
                 {/* Title */}
-                <div className="p-4 flex-1">
+                <div className="p-4 flex-1 min-h-[4.5rem] flex items-start">
                   <p
                     className={`text-[13px] font-semibold text-[#333333] leading-snug ${
                       cat.href ? "group-hover:text-secondary transition-colors" : ""
