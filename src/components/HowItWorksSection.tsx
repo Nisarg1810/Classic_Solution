@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 
 interface Step {
@@ -8,7 +9,7 @@ interface Step {
   badgeColor: "navy" | "crimson";
   title: string;
   desc: string;
-  icon: React.ReactNode;
+  image: string;
 }
 
 const steps: Step[] = [
@@ -17,103 +18,28 @@ const steps: Step[] = [
     badgeColor: "navy",
     title: "Tell Us What You Need Checked",
     desc: "Property, location and inspection requirement.",
-    icon: (
-      <svg viewBox="0 0 64 64" className="h-12 w-12" fill="none" aria-hidden="true">
-        <rect x="14" y="10" width="28" height="38" rx="4" stroke="#072146" strokeWidth="2.4" fill="#fff" />
-        {/* Red house inside document */}
-        <path d="M20 22l6-4.5 6 4.5v6H20v-6z" fill="#D91B38" />
-        <rect x="24.5" y="23.5" width="3" height="4.5" fill="#fff" />
-        {/* Checklist lines */}
-        <circle cx="21" cy="33" r="1.5" fill="#072146" />
-        <path d="M25 33h11" stroke="#072146" strokeWidth="2.2" strokeLinecap="round" />
-        <circle cx="21" cy="39" r="1.5" fill="#072146" />
-        <path d="M25 39h9" stroke="#072146" strokeWidth="2.2" strokeLinecap="round" />
-        {/* Red location pin */}
-        <path
-          d="M44 27c-4.4 0-8 3.5-8 7.8 0 5.6 8 13.5 8 13.5s8-7.9 8-13.5c0-4.3-3.6-7.8-8-7.8z"
-          fill="#D91B38"
-          stroke="#fff"
-          strokeWidth="2"
-        />
-        <circle cx="44" cy="34.5" r="3" fill="#fff" />
-      </svg>
-    ),
+    image: "/images/how-it-works/step-1.png",
   },
   {
     num: "02",
     badgeColor: "crimson",
     title: "We Discuss & Finalise the Inspection Scope",
     desc: "Based on your property, requirements and priorities.",
-    icon: (
-      <svg viewBox="0 0 64 64" className="h-12 w-12" fill="none" aria-hidden="true">
-        <rect x="13" y="12" width="28" height="38" rx="4" stroke="#072146" strokeWidth="2.4" fill="#fff" />
-        <rect x="21" y="8" width="12" height="6" rx="2" fill="#fff" stroke="#072146" strokeWidth="2.2" />
-        {/* 3 red checkmarks + lines */}
-        <path d="M18.5 23l2 2 4-4" stroke="#D91B38" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M27 23h9" stroke="#072146" strokeWidth="2.2" strokeLinecap="round" />
-        <path d="M18.5 31l2 2 4-4" stroke="#D91B38" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M27 31h9" stroke="#072146" strokeWidth="2.2" strokeLinecap="round" />
-        <path d="M18.5 39l2 2 4-4" stroke="#D91B38" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M27 39h6" stroke="#072146" strokeWidth="2.2" strokeLinecap="round" />
-        {/* Gear */}
-        <circle cx="43" cy="40" r="8.5" fill="#fff" stroke="#072146" strokeWidth="2.4" />
-        <circle cx="43" cy="40" r="3.2" fill="#D91B38" />
-        <path
-          d="M43 28.5v3M43 48.5v3M31.5 40h3M51.5 40h3M34.9 31.9l2.1 2.1M49 46l2.1 2.1M51.1 31.9L49 34M37 46l-2.1 2.1"
-          stroke="#072146"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-      </svg>
-    ),
+    image: "/images/how-it-works/step-2.png",
   },
   {
     num: "03",
     badgeColor: "navy",
     title: "Our Team Inspects",
     desc: "Using professional methodology and relevant tools.",
-    icon: (
-      <svg viewBox="0 0 64 64" className="h-12 w-12" fill="none" aria-hidden="true">
-        {/* Inspector hard hat */}
-        <path d="M17 24c0-5.8 4.7-10.5 10.5-10.5S38 18.2 38 24" fill="#D91B38" />
-        <path d="M25 13.5h5v5h-5z" fill="#B3142D" />
-        <path d="M15 24h25" stroke="#072146" strokeWidth="2.4" strokeLinecap="round" />
-        {/* Face + shoulders */}
-        <circle cx="27.5" cy="29.5" r="5.5" stroke="#072146" strokeWidth="2.4" fill="#fff" />
-        <path d="M15 49c0-6.2 5.6-10 12.5-10S40 42.8 40 49" stroke="#072146" strokeWidth="2.4" strokeLinecap="round" fill="#fff" />
-        <path d="M22 39.5v4M33 39.5v4" stroke="#072146" strokeWidth="2.2" strokeLinecap="round" />
-        {/* Thermal camera / handheld device */}
-        <rect x="41" y="25" width="13" height="14" rx="2.5" fill="#fff" stroke="#072146" strokeWidth="2.4" />
-        <rect x="44" y="28" width="7" height="7" rx="1" stroke="#072146" strokeWidth="1.8" />
-        <circle cx="47.5" cy="31.5" r="1.8" fill="#D91B38" />
-        <rect x="45.5" y="39" width="4" height="8" rx="1.5" fill="#072146" />
-      </svg>
-    ),
+    image: "/images/how-it-works/step-3.png",
   },
   {
     num: "04",
     badgeColor: "crimson",
     title: "You Receive Documented Findings",
     desc: "Clear observations, photographs and recommended next actions where applicable.",
-    icon: (
-      <svg viewBox="0 0 64 64" className="h-12 w-12" fill="none" aria-hidden="true">
-        <rect x="13" y="10" width="30" height="40" rx="4" stroke="#072146" strokeWidth="2.4" fill="#fff" />
-        {/* House thumbnail */}
-        <rect x="18" y="16" width="9" height="9" rx="1.5" stroke="#072146" strokeWidth="1.8" />
-        <path d="M19.5 21l3-2.5 3 2.5v3h-6v-3z" fill="#D91B38" />
-        <path d="M30 18h8M30 22h6" stroke="#072146" strokeWidth="2" strokeLinecap="round" />
-        {/* Photo thumbnails */}
-        <rect x="18" y="28" width="9" height="7" rx="1.2" stroke="#072146" strokeWidth="1.8" />
-        <path d="M19.5 33.5l2-2 1.5 1.5 2-2.5 1.5 3h-7z" fill="#072146" />
-        <path d="M30 30h8M30 34h6" stroke="#072146" strokeWidth="2" strokeLinecap="round" />
-        <rect x="18" y="38" width="9" height="7" rx="1.2" stroke="#072146" strokeWidth="1.8" />
-        <path d="M19.5 43.5l2-2 1.5 1.5 2-2.5 1.5 3h-7z" fill="#072146" />
-        <path d="M30 40h7M30 44h5" stroke="#072146" strokeWidth="2" strokeLinecap="round" />
-        {/* Red checkmark badge */}
-        <circle cx="44" cy="43" r="8.5" fill="#D91B38" stroke="#fff" strokeWidth="2" />
-        <path d="M40.5 43l2.3 2.3 4.7-4.7" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
+    image: "/images/how-it-works/step-4.png",
   },
 ];
 
@@ -123,13 +49,13 @@ export default function HowItWorksSection() {
       <div className="mx-auto max-w-6xl">
         {/* Centered Header */}
         <div className="text-center flex flex-col items-center mb-12">
-          <div className="inline-block bg-primary text-white px-4 py-1 text-xl sm:text-3xl font-extrabold font-display tracking-tight">
+          <span className="text-secondary text-2xl sm:text-4xl font-extrabold font-display tracking-tight">
             From Requirement to Findings
-          </div>
-          <h2 className="inline-block bg-primary text-white px-4 py-1 text-lg sm:text-2xl font-extrabold font-display tracking-tight mt-1">
+          </span>
+          <h2 className="text-primary text-xl sm:text-3xl font-extrabold font-display tracking-tight mt-1">
             How Classic Solution Works.
           </h2>
-          <p className="text-xs sm:text-sm text-brand-muted mt-3 font-normal">
+          <p className="text-xs sm:text-sm text-brand-text mt-3 font-normal">
             Clear scope. Professional inspection. Documented findings.
           </p>
         </div>
@@ -150,9 +76,15 @@ export default function HowItWorksSection() {
                 {step.num}
               </span>
 
-              {/* Icon Backdrop */}
-              <div className="h-20 w-20 rounded-full bg-[#eef3f8] flex items-center justify-center mb-5 mt-1">
-                {step.icon}
+              {/* Step Circle Image */}
+              <div className="relative h-28 w-28 sm:h-32 sm:w-32 mb-4 mt-2">
+                <Image
+                  src={step.image}
+                  alt={step.title}
+                  fill
+                  className="object-contain"
+                  unoptimized
+                />
               </div>
 
               <h3 className="text-sm sm:text-base font-extrabold font-display text-primary group-hover:text-secondary transition-colors leading-snug mb-2">
